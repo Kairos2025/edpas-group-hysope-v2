@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#14532d"/><text x="32" y="44" font-family="Georgia,serif" font-size="38" font-weight="700" text-anchor="middle" fill="#f5b82e">H</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#669933"/>
+  <g transform="translate(8, 12) scale(0.096)">
+    <g transform="translate(-514, -40)">
+      <path d="M535 100C650 90 752 150 764 298C746 245 718 238 660 236C580 228 535 165 535 100Z" fill="#8cff14"/>
+      <path d="M988 100C873 90 776 150 764 298C782 245 805 238 863 236C943 228 988 165 988 100Z" fill="#6ee60a"/>
+      <path d="M764 298C755 230 715 185 652 164M764 298C773 230 813 185 876 164" fill="none" stroke="#17430a" stroke-width="18" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

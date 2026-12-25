@@ -4,10 +4,20 @@
   --font-display: "Fraunces", Georgia, serif;
   --font-sans: "Inter Tight", system-ui, sans-serif;
 
+  /* Official HYSOPE S.A.S Brand Tokens (from lib/brand.dart) */
+  --color-brand-green: #669933;
+  --color-brand-leaf: #6ee60a;
+  --color-brand-deep: #17430a;
+  --color-brand-ink: #0a1a12;
+  --color-brand-silver: #c3d3dc;
+
+  /* Semantic Palette */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -26,24 +36,26 @@
 
 :root {
   --radius: 0.75rem;
-  --background: oklch(97.5% 0.012 90);
-  --foreground: oklch(22% 0.03 150);
-  --card: oklch(99% 0.008 90);
-  --card-foreground: oklch(22% 0.03 150);
-  --primary: oklch(36% 0.09 152);
-  --primary-foreground: oklch(97.5% 0.012 90);
-  --secondary: oklch(93% 0.03 95);
-  --secondary-foreground: oklch(22% 0.03 150);
-  --muted: oklch(93% 0.02 95);
-  --muted-foreground: oklch(45% 0.03 150);
-  --accent: oklch(82% 0.16 80);
-  --accent-foreground: oklch(22% 0.03 150);
-  --sun: oklch(82% 0.16 80);
-  --orange: oklch(68% 0.18 50);
-  --peanut: oklch(55% 0.09 60);
-  --border: oklch(88% 0.02 95);
-  --input: oklch(88% 0.02 95);
-  --ring: oklch(36% 0.09 152);
+  --background: #f6f9f4;
+  --foreground: #0a1a12;
+  --card: #ffffff;
+  --card-foreground: #0a1a12;
+  --popover: #ffffff;
+  --popover-foreground: #0a1a12;
+  --primary: #17430a;
+  --primary-foreground: #ffffff;
+  --secondary: #ebf2e6;
+  --secondary-foreground: #0a1a12;
+  --muted: #e6ede2;
+  --muted-foreground: #415548;
+  --accent: #6ee60a;
+  --accent-foreground: #0a1a12;
+  --sun: #6ee60a;
+  --orange: #669933;
+  --peanut: #5d4632;
+  --border: #d5e1cf;
+  --input: #d5e1cf;
+  --ring: #669933;
 }
 
 @layer base {
@@ -59,12 +71,20 @@
   }
 }
 
+/* Official HYSOPE S.A.S dark botanical backdrop (keeps silver/white logo crisp) */
+.hysope-hero-bg {
+  background:
+    radial-gradient(ellipse 80% 60% at 80% 20%, rgba(102, 153, 51, 0.35), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 15% 85%, rgba(110, 230, 10, 0.14), transparent 55%),
+    linear-gradient(150deg, #0a1a12 0%, #112e0d 55%, #17430a 100%);
+}
+
 .stripe {
   background: repeating-linear-gradient(
     90deg,
-    var(--sun) 0 60px,
-    var(--orange) 60px 120px,
-    var(--primary-foreground) 120px 180px
+    #6ee60a 0 60px,
+    #669933 60px 120px,
+    #c3d3dc 120px 180px
   );
 }
 
@@ -73,10 +93,10 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: var(--sun);
-  color: var(--foreground);
+  background: #6ee60a;
+  color: #0a1a12;
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   padding: 0.85rem 1.6rem;
@@ -85,9 +105,9 @@
   cursor: pointer;
 }
 .btn-sun:hover {
-  filter: brightness(1.04);
+  filter: brightness(1.06);
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px -6px oklch(22% 0.03 150 / 0.22);
+  box-shadow: 0 10px 24px -6px rgba(110, 230, 10, 0.45);
 }
 
 .btn-primary {
@@ -95,10 +115,10 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: var(--primary);
-  color: var(--primary-foreground);
+  background: #669933;
+  color: #ffffff;
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   padding: 0.85rem 1.6rem;
@@ -107,9 +127,9 @@
   cursor: pointer;
 }
 .btn-primary:hover {
-  filter: brightness(1.1);
+  background: #17430a;
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px -6px oklch(22% 0.03 150 / 0.28);
+  box-shadow: 0 10px 24px -6px rgba(23, 67, 10, 0.35);
 }
 
 .btn-ghost {
@@ -117,8 +137,8 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border: 1px solid oklch(97.5% 0.012 90 / 0.4);
-  color: var(--primary-foreground);
+  border: 1px solid rgba(195, 211, 220, 0.45);
+  color: #ffffff;
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -128,25 +148,26 @@
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 .btn-ghost:hover {
-  background-color: oklch(97.5% 0.012 90 / 0.12);
-  border-color: var(--primary-foreground);
+  background-color: rgba(110, 230, 10, 0.14);
+  border-color: #6ee60a;
+  color: #6ee60a;
 }
 
 .theme-gingembre {
-  background: var(--sun);
-  color: var(--foreground);
+  background: linear-gradient(135deg, #17430a 0%, #669933 100%);
+  color: #ffffff;
 }
 .theme-fruits {
-  background: var(--orange);
-  color: var(--primary-foreground);
+  background: linear-gradient(135deg, #0a1a12 0%, #3d6b1e 100%);
+  color: #ffffff;
 }
 .theme-arachide {
-  background: var(--peanut);
-  color: var(--primary-foreground);
+  background: linear-gradient(135deg, #2d2015 0%, #5d4632 100%);
+  color: #ffffff;
 }
 .theme-the {
-  background: var(--primary);
-  color: var(--primary-foreground);
+  background: linear-gradient(135deg, #0a1a12 0%, #17430a 100%);
+  color: #ffffff;
 }
 
 @keyframes marquee {

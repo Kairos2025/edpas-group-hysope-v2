@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
-import { SITE, TIMELINE } from '../data/site'
+import { BRAND_ASSETS, SITE, TIMELINE } from '../data/site'
 
 export function StoryPage() {
   const { lang } = useApp()
@@ -76,8 +76,11 @@ export function StoryPage() {
         </ol>
       </section>
 
-      <section className="bg-primary text-primary-foreground">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-2">
+      <section className="hysope-hero-bg relative overflow-hidden text-white">
+        <div className="pointer-events-none absolute -right-16 -bottom-16 opacity-10">
+          <img src={BRAND_ASSETS.mark} alt="" className="h-80 w-80 object-contain" />
+        </div>
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-2">
           <div className="overflow-hidden rounded-2xl border border-primary-foreground/15 shadow-xl">
             <img
               src={SITE.heroImage}

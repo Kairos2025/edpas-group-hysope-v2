@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ChevronDown, MapPin, MessageCircle, Phone, Star } from 'lucide-react'
 import { useApp } from '../context/AppContext'
-import { FAQS, PARTNERS, SITE, TESTIMONIALS, whatsappUrl } from '../data/site'
+import { BRAND_ASSETS, FAQS, PARTNERS, SITE, TESTIMONIALS, whatsappUrl } from '../data/site'
 
 export function ContactPage() {
   const { lang } = useApp()
@@ -9,8 +9,11 @@ export function ContactPage() {
 
   return (
     <>
-      <section className="bg-primary text-primary-foreground">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
+      <section className="hysope-hero-bg relative overflow-hidden text-white">
+        <div className="pointer-events-none absolute -right-12 top-0 opacity-10">
+          <img src={BRAND_ASSETS.mark} alt="" className="h-72 w-72 object-contain" />
+        </div>
+        <div className="relative mx-auto max-w-6xl px-5 py-16 md:py-20">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-sun">
             {lang === 'fr' ? 'Contactez-nous' : 'Contact us'}
           </p>

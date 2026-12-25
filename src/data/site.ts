@@ -39,9 +39,18 @@ export interface Partner {
   sector: Record<Lang, string>
 }
 
+export const BRAND_ASSETS = {
+  logo: '/brand/logo.svg',
+  logoPng: '/brand/logo.png',
+  mark: '/brand/mark.svg',
+  markPng: '/brand/mark.png',
+  appIcon: '/brand/app_icon.png',
+}
+
 export const SITE = {
-  brand: 'HYSOPE',
-  legal: 'Groupe HYSOPE — EDPAS Group',
+  brand: 'HYSOPE S.A.S',
+  shortBrand: 'HYSOPE',
+  legal: 'HYSOPE S.A.S',
   version: '2.0',
   whatsapp: '243994058720',
   telephone: '+243 994 058 720',

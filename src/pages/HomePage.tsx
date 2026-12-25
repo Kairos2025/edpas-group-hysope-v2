@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, CheckCircle2, ShoppingBag, Sparkles, Star } from 'lucide-react'
+import { ArrowUpRight, CheckCircle2, ShoppingBag, Star } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 import { useReveal } from '../components/Reveal'
-import { PARTNERS, PRODUCTS, SERVICES, SITE, TESTIMONIALS, whatsappUrl } from '../data/site'
+import { BRAND_ASSETS, PARTNERS, PRODUCTS, SERVICES, SITE, TESTIMONIALS, whatsappUrl } from '../data/site'
 
 export function HomePage() {
   const { lang, addToCart } = useApp()
@@ -31,15 +31,18 @@ export function HomePage() {
 
   return (
     <>
-      {/* Hero with real product range photography */}
-      <section className="relative overflow-hidden bg-primary text-primary-foreground">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-14 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:pt-20">
+      {/* Hero with official HYSOPE S.A.S botanical dark backdrop + product range photography */}
+      <section className="hysope-hero-bg relative overflow-hidden text-white">
+        <div className="pointer-events-none absolute -right-24 -top-24 opacity-10">
+          <img src={BRAND_ASSETS.mark} alt="" className="h-[420px] w-[420px] object-contain" />
+        </div>
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-14 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:pt-20">
           <div>
-            <p className="rise inline-flex items-center gap-2 rounded-full border border-sun/35 bg-sun/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-sun">
-              <Sparkles className="h-3.5 w-3.5" />
+            <p className="rise inline-flex items-center gap-2 rounded-full border border-[#6EE60A]/40 bg-[#17430A]/70 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#6EE60A]">
+              <img src={BRAND_ASSETS.mark} alt="" className="h-4 w-4 object-contain" />
               {lang === 'fr'
-                ? 'Groupe HYSOPE — Kinshasa, RD Congo'
-                : 'HYSOPE Group — Kinshasa, DR Congo'}
+                ? 'HYSOPE S.A.S — Kinshasa, RD Congo'
+                : 'HYSOPE S.A.S — Kinshasa, DR Congo'}
             </p>
             <h1
               className="rise mt-6 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-medium leading-[1.03]"
@@ -50,12 +53,12 @@ export function HomePage() {
                 : 'One group, multiple activities. By your side every day.'}
             </h1>
             <p
-              className="rise mt-6 max-w-lg text-lg leading-relaxed opacity-85"
+              className="rise mt-6 max-w-lg text-lg leading-relaxed text-[#C3D3DC]"
               style={{ animationDelay: '0.16s' }}
             >
               {lang === 'fr'
-                ? 'À Kinshasa, HYSOPE intervient dans l’agroalimentaire, la sous-traitance de main-d’œuvre et la fourniture de biens, pour les entreprises comme pour les particuliers.'
-                : 'In Kinshasa, HYSOPE operates in food & beverages, workforce outsourcing, and general supplies—serving both businesses and households.'}
+                ? 'À Kinshasa, HYSOPE S.A.S intervient dans l’agroalimentaire, la sous-traitance de main-d’œuvre et la fourniture de biens, pour les entreprises comme pour les particuliers.'
+                : 'In Kinshasa, HYSOPE S.A.S operates in food & beverages, workforce outsourcing, and general supplies—serving both businesses and households.'}
             </p>
             <div
               className="rise mt-8 flex flex-wrap gap-3"
@@ -76,31 +79,34 @@ export function HomePage() {
           </div>
 
           <div className="rise relative" style={{ animationDelay: '0.2s' }}>
-            <div className="overflow-hidden rounded-2xl border border-primary-foreground/15 bg-primary-foreground/5 shadow-2xl">
+            <div className="overflow-hidden rounded-2xl border border-[#6EE60A]/25 bg-[#0A1A12]/60 shadow-2xl">
               <img
                 src={SITE.heroImage}
-                alt={lang === 'fr' ? 'La gamme HYSOPE' : 'The HYSOPE product range'}
+                alt={lang === 'fr' ? 'La gamme HYSOPE S.A.S' : 'The HYSOPE S.A.S product range'}
                 className="aspect-[4/3] w-full object-cover"
               />
             </div>
-            <div className="mt-4 grid grid-cols-3 gap-3 text-center">
-              <div className="rounded-xl border border-primary-foreground/15 bg-primary-foreground/5 px-3 py-3">
-                <p className="font-display text-2xl font-semibold text-sun">4</p>
-                <p className="text-[11px] uppercase tracking-wider opacity-80">
-                  {lang === 'fr' ? 'Produits' : 'Products'}
-                </p>
-              </div>
-              <div className="rounded-xl border border-primary-foreground/15 bg-primary-foreground/5 px-3 py-3">
-                <p className="font-display text-2xl font-semibold text-sun">3</p>
-                <p className="text-[11px] uppercase tracking-wider opacity-80">
-                  {lang === 'fr' ? 'Pôles' : 'Divisions'}
-                </p>
-              </div>
-              <div className="rounded-xl border border-primary-foreground/15 bg-primary-foreground/5 px-3 py-3">
-                <p className="font-display text-2xl font-semibold text-sun">24h</p>
-                <p className="text-[11px] uppercase tracking-wider opacity-80">
-                  {lang === 'fr' ? 'Réponse' : 'Response'}
-                </p>
+            <div className="mt-4 flex items-center justify-between gap-4 rounded-xl border border-white/15 bg-[#0A1A12]/80 px-4 py-3 backdrop-blur-sm">
+              <img src={BRAND_ASSETS.logo} alt="HYSOPE S.A.S" className="h-9 w-auto object-contain" />
+              <div className="flex gap-5 text-center">
+                <div>
+                  <p className="font-display text-xl font-semibold text-[#6EE60A]">4</p>
+                  <p className="text-[10px] uppercase tracking-wider text-[#C3D3DC]">
+                    {lang === 'fr' ? 'Produits' : 'Products'}
+                  </p>
+                </div>
+                <div>
+                  <p className="font-display text-xl font-semibold text-[#6EE60A]">3</p>
+                  <p className="text-[10px] uppercase tracking-wider text-[#C3D3DC]">
+                    {lang === 'fr' ? 'Pôles' : 'Divisions'}
+                  </p>
+                </div>
+                <div>
+                  <p className="font-display text-xl font-semibold text-[#6EE60A]">24h</p>
+                  <p className="text-[10px] uppercase tracking-wider text-[#C3D3DC]">
+                    {lang === 'fr' ? 'Réponse' : 'Response'}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -296,7 +302,7 @@ export function HomePage() {
       </section>
 
       {/* Testimonials & Trusted Partners */}
-      <section className="bg-primary text-primary-foreground">
+      <section className="hysope-hero-bg text-white">
         <div className="mx-auto max-w-6xl px-5 py-20">
           <div className="reveal text-center max-w-2xl mx-auto">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-sun">

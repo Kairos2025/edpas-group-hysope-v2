@@ -1,0 +1,399 @@
+import { Link } from 'react-router-dom'
+import { ArrowUpRight, CheckCircle2, ShoppingBag, Sparkles, Star } from 'lucide-react'
+import { useApp } from '../context/AppContext'
+import { useReveal } from '../components/Reveal'
+import { PARTNERS, PRODUCTS, SERVICES, SITE, TESTIMONIALS, whatsappUrl } from '../data/site'
+
+export function HomePage() {
+  const { lang, addToCart } = useApp()
+  useReveal([lang])
+
+  const marqueeItems =
+    lang === 'fr'
+      ? [
+          'Groupe HYSOPE — Kinshasa',
+          'Jus gingembre-citron au miel',
+          'Jus multifruits',
+          'Pâte d’arachide',
+          'Thé aux épices',
+          'Sous-traitance & fournitures',
+          'Commande directe WhatsApp',
+        ]
+      : [
+          'HYSOPE Group — Kinshasa',
+          'Ginger-Lemon & Honey Juice',
+          'Multifruit Juice',
+          'Peanut Butter Paste',
+          'Spiced Herbal Tea',
+          'Workforce & General Supplies',
+          'Direct WhatsApp Ordering',
+        ]
+
+  return (
+    <>
+      {/* Hero with real product range photography */}
+      <section className="relative overflow-hidden bg-primary text-primary-foreground">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-14 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:pt-20">
+          <div>
+            <p className="rise inline-flex items-center gap-2 rounded-full border border-sun/35 bg-sun/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-sun">
+              <Sparkles className="h-3.5 w-3.5" />
+              {lang === 'fr'
+                ? 'Groupe HYSOPE — Kinshasa, RD Congo'
+                : 'HYSOPE Group — Kinshasa, DR Congo'}
+            </p>
+            <h1
+              className="rise mt-6 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-medium leading-[1.03]"
+              style={{ animationDelay: '0.08s' }}
+            >
+              {lang === 'fr'
+                ? 'Un groupe, plusieurs activités. À vos côtés au quotidien.'
+                : 'One group, multiple activities. By your side every day.'}
+            </h1>
+            <p
+              className="rise mt-6 max-w-lg text-lg leading-relaxed opacity-85"
+              style={{ animationDelay: '0.16s' }}
+            >
+              {lang === 'fr'
+                ? 'À Kinshasa, HYSOPE intervient dans l’agroalimentaire, la sous-traitance de main-d’œuvre et la fourniture de biens, pour les entreprises comme pour les particuliers.'
+                : 'In Kinshasa, HYSOPE operates in food & beverages, workforce outsourcing, and general supplies—serving both businesses and households.'}
+            </p>
+            <div
+              className="rise mt-8 flex flex-wrap gap-3"
+              style={{ animationDelay: '0.24s' }}
+            >
+              <a
+                href={whatsappUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-sun"
+              >
+                {lang === 'fr' ? 'Passer votre commande' : 'Order on WhatsApp'}
+              </a>
+              <Link to="/produits" className="btn-ghost">
+                {lang === 'fr' ? 'Découvrir la gamme' : 'Explore products'}
+              </Link>
+            </div>
+          </div>
+
+          <div className="rise relative" style={{ animationDelay: '0.2s' }}>
+            <div className="overflow-hidden rounded-2xl border border-primary-foreground/15 bg-primary-foreground/5 shadow-2xl">
+              <img
+                src={SITE.heroImage}
+                alt={lang === 'fr' ? 'La gamme HYSOPE' : 'The HYSOPE product range'}
+                className="aspect-[4/3] w-full object-cover"
+              />
+            </div>
+            <div className="mt-4 grid grid-cols-3 gap-3 text-center">
+              <div className="rounded-xl border border-primary-foreground/15 bg-primary-foreground/5 px-3 py-3">
+                <p className="font-display text-2xl font-semibold text-sun">4</p>
+                <p className="text-[11px] uppercase tracking-wider opacity-80">
+                  {lang === 'fr' ? 'Produits' : 'Products'}
+                </p>
+              </div>
+              <div className="rounded-xl border border-primary-foreground/15 bg-primary-foreground/5 px-3 py-3">
+                <p className="font-display text-2xl font-semibold text-sun">3</p>
+                <p className="text-[11px] uppercase tracking-wider opacity-80">
+                  {lang === 'fr' ? 'Pôles' : 'Divisions'}
+                </p>
+              </div>
+              <div className="rounded-xl border border-primary-foreground/15 bg-primary-foreground/5 px-3 py-3">
+                <p className="font-display text-2xl font-semibold text-sun">24h</p>
+                <p className="text-[11px] uppercase tracking-wider opacity-80">
+                  {lang === 'fr' ? 'Réponse' : 'Response'}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Continuous Marquee */}
+        <div className="overflow-hidden border-t border-primary-foreground/15 bg-sun py-3 text-foreground">
+          <div className="animate-marquee flex items-center gap-10 whitespace-nowrap text-xs font-bold uppercase tracking-[0.2em]">
+            {[...marqueeItems, ...marqueeItems].map((item, idx) => (
+              <span key={idx} className="inline-flex items-center gap-10">
+                {item}
+                <span aria-hidden="true" className="text-primary">•</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Products Grid (v2 upgrade) */}
+      <section className="mx-auto max-w-6xl px-5 py-20 md:py-24">
+        <div className="reveal flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-orange">
+              {lang === 'fr' ? 'Notre gamme agroalimentaire' : 'Food & Beverage Range'}
+            </p>
+            <h2 className="mt-3 font-display text-4xl font-medium leading-tight text-primary md:text-5xl">
+              {lang === 'fr'
+                ? 'Quatre produits, une même exigence.'
+                : 'Four products, one standard of quality.'}
+            </h2>
+          </div>
+          <Link
+            to="/produits"
+            className="w-fit border-b border-primary pb-1 text-sm font-semibold uppercase tracking-wider text-primary hover:text-orange hover:border-orange transition-colors"
+          >
+            {lang === 'fr' ? 'Voir tout le catalogue' : 'View full catalog'}
+          </Link>
+        </div>
+
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {PRODUCTS.map((product) => (
+            <article
+              key={product.slug}
+              className="reveal group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-xs transition hover:-translate-y-1 hover:shadow-lg"
+            >
+              <Link to={`/produits/${product.slug}`} className="relative overflow-hidden">
+                <img
+                  src={product.images[0]}
+                  alt={product.nom[lang]}
+                  loading="lazy"
+                  className="aspect-square w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+                {product.badge && (
+                  <span className="absolute left-3 top-3 rounded-full bg-background/95 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-primary shadow-sm">
+                    {product.badge[lang]}
+                  </span>
+                )}
+              </Link>
+              <div className="flex flex-1 flex-col p-5">
+                <Link to={`/produits/${product.slug}`}>
+                  <h3 className="font-display text-xl font-medium text-primary leading-snug group-hover:text-orange transition-colors">
+                    {product.nom[lang]}
+                  </h3>
+                </Link>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  {product.accroche[lang]}
+                </p>
+                <div className="mt-5 flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => addToCart(product)}
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-primary px-3 py-2 text-xs font-semibold uppercase tracking-wider text-primary-foreground transition hover:brightness-110 cursor-pointer"
+                  >
+                    <ShoppingBag className="h-3.5 w-3.5" />
+                    {lang === 'fr' ? 'Ajouter' : 'Add'}
+                  </button>
+                  <Link
+                    to={`/produits/${product.slug}`}
+                    className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-border text-primary hover:bg-secondary"
+                    aria-label={product.nom[lang]}
+                  >
+                    <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* About & Business Pillars */}
+      <section className="border-y border-border bg-secondary/55">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-2 md:py-24">
+          <div className="reveal">
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-orange">
+              {lang === 'fr' ? 'À propos' : 'About'}
+            </p>
+            <h2 className="mt-4 font-display text-4xl font-medium leading-tight text-primary md:text-5xl">
+              {lang === 'fr' ? 'Qui sommes-nous ?' : 'Who are we?'}
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+              {lang === 'fr'
+                ? 'HYSOPE est un groupe congolais installé à Kinshasa. Nos activités réunissent l’agroalimentaire, la mise à disposition de main-d’œuvre et la fourniture de biens. Nous travaillons avec les entreprises et les particuliers selon leurs besoins.'
+                : 'HYSOPE is a Congolese group based in Kinshasa. Our activities unite food & beverages, workforce outsourcing, and general supplies. We serve businesses and households according to their needs.'}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/services" className="btn-primary">
+                {lang === 'fr' ? 'Nos services' : 'Our services'}
+              </Link>
+              <Link
+                to="/histoire"
+                className="inline-flex items-center border-b border-primary pb-1 text-sm font-semibold uppercase tracking-wider text-primary self-center ml-2"
+              >
+                {lang === 'fr' ? 'Lire notre histoire' : 'Read our story'}
+              </Link>
+            </div>
+          </div>
+
+          <div className="reveal space-y-4">
+            {SERVICES.map((service, i) => (
+              <Link
+                key={service.id}
+                to="/services"
+                className="flex items-start gap-4 rounded-2xl border border-border bg-card p-6 transition hover:border-primary/40 hover:shadow-md"
+              >
+                <span className="font-display text-2xl font-semibold text-orange">
+                  0{i + 1}
+                </span>
+                <div className="flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-display text-2xl font-medium text-primary">
+                      {service.nom[lang]}
+                    </h3>
+                    <ArrowUpRight className="h-5 w-5 text-primary/60" />
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {service.texte[lang]}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Founders Story Preview */}
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-2 md:py-24">
+        <div className="reveal overflow-hidden rounded-2xl border border-border shadow-md">
+          <img
+            src={SITE.storyImage}
+            alt={lang === 'fr' ? 'Infusion HYSOPE aux épices' : 'HYSOPE spiced infusion'}
+            loading="lazy"
+            className="aspect-[4/3] w-full object-cover"
+          />
+        </div>
+        <div className="reveal">
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-orange">
+            {lang === 'fr' ? 'Notre histoire' : 'Our story'}
+          </p>
+          <h2 className="mt-4 font-display text-4xl font-medium leading-tight text-primary">
+            {lang === 'fr'
+              ? "L'initiative d'Eddy et Pascaline Mushamalirwa."
+              : 'The initiative of Eddy and Pascaline Mushamalirwa.'}
+          </h2>
+          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+            {lang === 'fr'
+              ? 'Portés par le besoin d’entreprendre et inspirés par le bien-être, Eddy et Pascaline Mushamalirwa sont à l’origine de HYSOPE. Une initiative qui rassemble aujourd’hui plusieurs activités, au service des entreprises et des particuliers.'
+              : 'Driven by entrepreneurship and inspired by everyday wellbeing, Eddy and Pascaline Mushamalirwa founded HYSOPE—an initiative that now brings together multiple businesses serving enterprises and families.'}
+          </p>
+          <ul className="mt-6 space-y-2.5 text-sm text-foreground/85">
+            {(lang === 'fr'
+              ? [
+                  'Ancré à Maccampagne, Ngaliema — Kinshasa',
+                  'Saveurs familières et savoir-faire local',
+                  'Service réactif pour particuliers & entreprises',
+                ]
+              : [
+                  'Rooted in Maccampagne, Ngaliema — Kinshasa',
+                  'Familiar flavors and local craftsmanship',
+                  'Responsive service for households & businesses',
+                ]
+            ).map((point) => (
+              <li key={point} className="flex items-center gap-2.5">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-primary" />
+                {point}
+              </li>
+            ))}
+          </ul>
+          <Link to="/histoire" className="btn-sun mt-8">
+            {lang === 'fr' ? 'Découvrir notre parcours' : 'Discover our journey'}
+          </Link>
+        </div>
+      </section>
+
+      {/* Testimonials & Trusted Partners */}
+      <section className="bg-primary text-primary-foreground">
+        <div className="mx-auto max-w-6xl px-5 py-20">
+          <div className="reveal text-center max-w-2xl mx-auto">
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-sun">
+              {lang === 'fr' ? 'Espace client' : 'Client Stories'}
+            </p>
+            <h2 className="mt-3 font-display text-4xl font-medium">
+              {lang === 'fr' ? 'Ce que disent nos clients' : 'What our customers say'}
+            </h2>
+          </div>
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {TESTIMONIALS.map((t) => (
+              <figure
+                key={t.nom}
+                className="reveal flex flex-col justify-between rounded-2xl border border-primary-foreground/15 bg-primary-foreground/5 p-6"
+              >
+                <div>
+                  <div className="flex gap-1 text-sun">
+                    {Array.from({ length: t.rating }).map((_, idx) => (
+                      <Star key={idx} className="h-4 w-4 fill-current" />
+                    ))}
+                  </div>
+                  <blockquote className="mt-4 text-base leading-relaxed opacity-95">
+                    « {t.texte[lang]} »
+                  </blockquote>
+                </div>
+                <figcaption className="mt-5 border-t border-primary-foreground/15 pt-4 text-sm text-sun/90">
+                  <span className="font-semibold">{t.nom}</span> — {t.lieu}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+
+          <div className="mt-16 border-t border-primary-foreground/15 pt-12">
+            <p className="text-center text-xs font-semibold uppercase tracking-[0.3em] text-sun/90">
+              {lang === 'fr' ? 'Ils nous ont fait confiance' : 'Trusted by'}
+            </p>
+            <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
+              {PARTNERS.map((p) => (
+                <div
+                  key={p.nom}
+                  className="flex flex-col items-center justify-center gap-2 rounded-xl border border-primary-foreground/15 bg-primary-foreground/5 px-4 py-5 text-center"
+                >
+                  <span
+                    className={`grid h-11 w-11 place-items-center rounded-full font-display text-base font-semibold ${p.style}`}
+                  >
+                    {p.sigle}
+                  </span>
+                  <span className="text-sm font-semibold">{p.nom}</span>
+                  <span className="text-[11px] uppercase tracking-wider opacity-65">
+                    {p.sector[lang]}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="mx-auto max-w-6xl px-5 py-20 md:py-24">
+        <div className="reveal grid gap-10 rounded-3xl border border-border bg-secondary/70 p-8 md:grid-cols-2 md:items-end md:p-14">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-orange">
+              {lang === 'fr' ? 'Contactez-nous' : 'Get in touch'}
+            </p>
+            <h2 className="mt-4 font-display text-4xl font-medium leading-tight text-primary">
+              {lang === 'fr'
+                ? 'Une commande, une question ? Écrivez-nous.'
+                : 'An order or a question? Message us.'}
+            </h2>
+          </div>
+          <div className="space-y-2 text-lg">
+            <p>{SITE.adresse}</p>
+            <p>
+              <a href={`tel:${SITE.telephone.replace(/ /g, '')}`} className="font-semibold text-primary hover:text-orange">
+                {SITE.telephone}
+              </a>
+            </p>
+            <div className="flex flex-wrap items-center gap-5 pt-4">
+              <a
+                href={whatsappUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-sun"
+              >
+                {lang === 'fr' ? 'Passer votre commande' : 'Place your order'}
+              </a>
+              <Link
+                to="/contact"
+                className="border-b border-primary pb-1 text-sm font-semibold uppercase tracking-wider text-primary"
+              >
+                {lang === 'fr' ? 'Toutes nos coordonnées' : 'All contact details'}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}

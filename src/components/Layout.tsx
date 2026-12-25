@@ -44,25 +44,6 @@ export function Layout({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
-      {/* Subtle corporate utility bar (tablet & desktop only — zero clutter on mobile) */}
-      <div className="hidden border-b border-white/10 bg-[#07120c] text-[11px] text-[#C3D3DC] md:block">
-        <div className="mx-auto flex h-8 max-w-6xl items-center justify-between px-6">
-          <span>{SITE.adresse}</span>
-          <div className="flex items-center gap-4">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#6EE60A]" />
-              {lang === 'fr' ? 'Réponse rapide sous 24h' : 'Fast response within 24h'}
-            </span>
-            <a
-              href={`tel:${SITE.telephone.replace(/ /g, '')}`}
-              className="font-semibold text-white transition-colors hover:text-[#6EE60A]"
-            >
-              {SITE.telephone}
-            </a>
-          </div>
-        </div>
-      </div>
-
       {/* Minimal, Human-Interface-crafted sticky header */}
       <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#0A1A12]/88 text-white backdrop-blur-xl">
         <div className="mx-auto flex h-[60px] max-w-6xl items-center justify-between px-4 sm:h-[72px] sm:px-6">

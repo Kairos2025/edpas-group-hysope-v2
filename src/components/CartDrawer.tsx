@@ -44,7 +44,7 @@ export function CartDrawer() {
             type="button"
             onClick={closeCart}
             aria-label={lang === 'fr' ? 'Fermer le panier' : 'Close cart'}
-            className="grid h-9 w-9 place-items-center rounded-full hover:bg-muted cursor-pointer"
+            className="grid h-10 w-10 place-items-center rounded-full hover:bg-muted active:scale-95 cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
@@ -92,23 +92,23 @@ export function CartDrawer() {
                           <Trash2 className="h-4 w-4" />
                         </button>
                       </div>
-                      <div className="mt-3 flex items-center gap-2">
+                      <div className="mt-3 flex items-center gap-2.5">
                         <button
                           type="button"
                           onClick={() => updateQty(item.slug, item.format, -1)}
-                          className="grid h-7 w-7 place-items-center rounded-full border border-border hover:bg-muted cursor-pointer"
+                          className="grid h-9 w-9 place-items-center rounded-full border border-border transition active:scale-95 hover:bg-muted cursor-pointer"
                           aria-label="Diminuer"
                         >
-                          <Minus className="h-3.5 w-3.5" />
+                          <Minus className="h-4 w-4" />
                         </button>
                         <span className="w-7 text-center text-sm font-semibold">{item.qty}</span>
                         <button
                           type="button"
                           onClick={() => updateQty(item.slug, item.format, 1)}
-                          className="grid h-7 w-7 place-items-center rounded-full border border-border hover:bg-muted cursor-pointer"
+                          className="grid h-9 w-9 place-items-center rounded-full border border-border transition active:scale-95 hover:bg-muted cursor-pointer"
                           aria-label="Augmenter"
                         >
-                          <Plus className="h-3.5 w-3.5" />
+                          <Plus className="h-4 w-4" />
                         </button>
                       </div>
                     </div>
@@ -153,12 +153,12 @@ export function CartDrawer() {
         </div>
 
         {cart.length > 0 && (
-          <div className="border-t border-border bg-card p-6 space-y-3">
+          <div className="border-t border-border bg-card p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-3">
             <a
               href={whatsappUrl(buildOrderMessage())}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-sun w-full"
+              className="btn-sun w-full !py-3.5"
             >
               <Send className="h-4 w-4" />
               {lang === 'fr' ? 'Envoyer sur WhatsApp' : 'Send via WhatsApp'}

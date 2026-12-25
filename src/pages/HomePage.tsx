@@ -36,16 +36,16 @@ export function HomePage() {
         <div className="pointer-events-none absolute -right-24 -top-24 opacity-10">
           <img src={BRAND_ASSETS.mark} alt="" className="h-[420px] w-[420px] object-contain" />
         </div>
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-14 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:pt-20">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-14 pt-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:pb-20 lg:pt-20">
           <div>
-            <p className="rise inline-flex items-center gap-2 rounded-full border border-[#6EE60A]/40 bg-[#17430A]/70 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#6EE60A]">
+            <p className="rise inline-flex items-center gap-2 rounded-full border border-[#6EE60A]/40 bg-[#17430A]/70 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6EE60A] sm:px-3.5 sm:text-xs">
               <img src={BRAND_ASSETS.mark} alt="" className="h-4 w-4 object-contain" />
               {lang === 'fr'
                 ? 'HYSOPE S.A.S — Kinshasa, RD Congo'
                 : 'HYSOPE S.A.S — Kinshasa, DR Congo'}
             </p>
             <h1
-              className="rise mt-6 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-medium leading-[1.03]"
+              className="rise mt-5 font-display text-[2.15rem] font-medium leading-[1.06] sm:mt-6 sm:text-5xl lg:text-[4.4rem]"
               style={{ animationDelay: '0.08s' }}
             >
               {lang === 'fr'
@@ -53,7 +53,7 @@ export function HomePage() {
                 : 'One group, multiple activities. By your side every day.'}
             </h1>
             <p
-              className="rise mt-6 max-w-lg text-lg leading-relaxed text-[#C3D3DC]"
+              className="rise mt-5 max-w-lg text-base leading-relaxed text-[#C3D3DC] sm:mt-6 sm:text-lg"
               style={{ animationDelay: '0.16s' }}
             >
               {lang === 'fr'
@@ -61,18 +61,18 @@ export function HomePage() {
                 : 'In Kinshasa, HYSOPE S.A.S operates in food & beverages, workforce outsourcing, and general supplies—serving both businesses and households.'}
             </p>
             <div
-              className="rise mt-8 flex flex-wrap gap-3"
+              className="rise mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap"
               style={{ animationDelay: '0.24s' }}
             >
               <a
                 href={whatsappUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-sun"
+                className="btn-sun w-full sm:w-auto"
               >
                 {lang === 'fr' ? 'Passer votre commande' : 'Order on WhatsApp'}
               </a>
-              <Link to="/produits" className="btn-ghost">
+              <Link to="/produits" className="btn-ghost w-full sm:w-auto">
                 {lang === 'fr' ? 'Découvrir la gamme' : 'Explore products'}
               </Link>
             </div>
@@ -86,9 +86,9 @@ export function HomePage() {
                 className="aspect-[4/3] w-full object-cover"
               />
             </div>
-            <div className="mt-4 flex items-center justify-between gap-4 rounded-xl border border-white/15 bg-[#0A1A12]/80 px-4 py-3 backdrop-blur-sm">
-              <img src={BRAND_ASSETS.logo} alt="HYSOPE S.A.S" className="h-9 w-auto object-contain" />
-              <div className="flex gap-5 text-center">
+            <div className="mt-4 flex flex-col items-center gap-3 rounded-xl border border-white/15 bg-[#0A1A12]/80 px-4 py-3.5 backdrop-blur-sm sm:flex-row sm:justify-between">
+              <img src={BRAND_ASSETS.logo} alt="HYSOPE S.A.S" className="h-8 w-auto object-contain sm:h-9" />
+              <div className="grid w-full grid-cols-3 gap-2 border-t border-white/10 pt-3 text-center sm:w-auto sm:gap-5 sm:border-t-0 sm:pt-0">
                 <div>
                   <p className="font-display text-xl font-semibold text-[#6EE60A]">4</p>
                   <p className="text-[10px] uppercase tracking-wider text-[#C3D3DC]">
@@ -146,7 +146,7 @@ export function HomePage() {
           </Link>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-6 lg:grid-cols-4">
           {PRODUCTS.map((product) => (
             <article
               key={product.slug}
@@ -160,32 +160,32 @@ export function HomePage() {
                   className="aspect-square w-full object-cover transition duration-500 group-hover:scale-105"
                 />
                 {product.badge && (
-                  <span className="absolute left-3 top-3 rounded-full bg-background/95 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-primary shadow-sm">
+                  <span className="absolute left-2 top-2 rounded-full bg-background/95 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-primary shadow-sm sm:left-3 sm:top-3 sm:px-2.5 sm:py-1 sm:text-[11px]">
                     {product.badge[lang]}
                   </span>
                 )}
               </Link>
-              <div className="flex flex-1 flex-col p-5">
+              <div className="flex flex-1 flex-col p-3.5 sm:p-5">
                 <Link to={`/produits/${product.slug}`}>
-                  <h3 className="font-display text-xl font-medium text-primary leading-snug group-hover:text-orange transition-colors">
+                  <h3 className="font-display text-base font-medium leading-snug text-primary group-hover:text-orange transition-colors sm:text-xl">
                     {product.nom[lang]}
                   </h3>
                 </Link>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-1.5 hidden flex-1 text-sm leading-relaxed text-muted-foreground sm:mt-2 sm:block">
                   {product.accroche[lang]}
                 </p>
-                <div className="mt-5 flex items-center gap-2">
+                <div className="mt-3 flex items-center gap-1.5 sm:mt-5 sm:gap-2">
                   <button
                     type="button"
                     onClick={() => addToCart(product)}
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-primary px-3 py-2 text-xs font-semibold uppercase tracking-wider text-primary-foreground transition hover:brightness-110 cursor-pointer"
+                    className="inline-flex h-9 flex-1 items-center justify-center gap-1 rounded-full bg-primary px-2.5 text-[11px] font-semibold uppercase tracking-wider text-primary-foreground transition active:scale-95 hover:brightness-110 cursor-pointer sm:h-auto sm:gap-1.5 sm:px-3 sm:py-2 sm:text-xs"
                   >
-                    <ShoppingBag className="h-3.5 w-3.5" />
+                    <ShoppingBag className="h-3.5 w-3.5 shrink-0" />
                     {lang === 'fr' ? 'Ajouter' : 'Add'}
                   </button>
                   <Link
                     to={`/produits/${product.slug}`}
-                    className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-border text-primary hover:bg-secondary"
+                    className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-border text-primary active:scale-95 hover:bg-secondary sm:h-8 sm:w-8"
                     aria-label={product.nom[lang]}
                   >
                     <ArrowUpRight className="h-4 w-4" />
@@ -360,37 +360,37 @@ export function HomePage() {
       </section>
 
       {/* Final CTA */}
-      <section className="mx-auto max-w-6xl px-5 py-20 md:py-24">
-        <div className="reveal grid gap-10 rounded-3xl border border-border bg-secondary/70 p-8 md:grid-cols-2 md:items-end md:p-14">
+      <section className="mx-auto max-w-6xl px-5 py-16 md:py-24">
+        <div className="reveal grid gap-8 rounded-3xl border border-border bg-secondary/70 p-6 sm:p-10 md:grid-cols-2 md:items-end md:gap-10 md:p-14">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-orange">
               {lang === 'fr' ? 'Contactez-nous' : 'Get in touch'}
             </p>
-            <h2 className="mt-4 font-display text-4xl font-medium leading-tight text-primary">
+            <h2 className="mt-4 font-display text-3xl font-medium leading-tight text-primary sm:text-4xl">
               {lang === 'fr'
                 ? 'Une commande, une question ? Écrivez-nous.'
                 : 'An order or a question? Message us.'}
             </h2>
           </div>
-          <div className="space-y-2 text-lg">
+          <div className="space-y-2 text-base sm:text-lg">
             <p>{SITE.adresse}</p>
             <p>
               <a href={`tel:${SITE.telephone.replace(/ /g, '')}`} className="font-semibold text-primary hover:text-orange">
                 {SITE.telephone}
               </a>
             </p>
-            <div className="flex flex-wrap items-center gap-5 pt-4">
+            <div className="flex flex-col gap-3 pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
               <a
                 href={whatsappUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-sun"
+                className="btn-sun w-full sm:w-auto"
               >
                 {lang === 'fr' ? 'Passer votre commande' : 'Place your order'}
               </a>
               <Link
                 to="/contact"
-                className="border-b border-primary pb-1 text-sm font-semibold uppercase tracking-wider text-primary"
+                className="w-fit border-b border-primary pb-1 text-sm font-semibold uppercase tracking-wider text-primary"
               >
                 {lang === 'fr' ? 'Toutes nos coordonnées' : 'All contact details'}
               </Link>

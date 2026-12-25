@@ -182,12 +182,12 @@ export function ProductDetailPage() {
       </section>
 
       {/* Related products */}
-      <section className="border-t border-border bg-secondary/40">
+      <section className="border-t border-border bg-secondary/40 pb-24 lg:pb-0">
         <div className="mx-auto max-w-6xl px-5 py-16">
           <h2 className="font-display text-3xl font-medium text-primary">
             {lang === 'fr' ? 'Découvrez aussi' : 'You may also like'}
           </h2>
-          <div className="mt-8 grid gap-6 sm:grid-cols-3">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-6">
             {others.map((item) => (
               <Link
                 key={item.slug}
@@ -199,17 +199,37 @@ export function ProductDetailPage() {
                   alt={item.nom[lang]}
                   className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105"
                 />
-                <div className="p-5">
-                  <h3 className="font-display text-xl font-medium text-primary">
+                <div className="p-3.5 sm:p-5">
+                  <h3 className="font-display text-base font-medium leading-snug text-primary sm:text-xl">
                     {item.nom[lang]}
                   </h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{item.accroche[lang]}</p>
+                  <p className="mt-1 hidden text-sm text-muted-foreground sm:block">{item.accroche[lang]}</p>
                 </div>
               </Link>
             ))}
           </div>
         </div>
       </section>
+
+      {/* Sticky mobile bottom action bar */}
+      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t border-border bg-card/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(10,26,18,0.1)] backdrop-blur-md lg:hidden">
+        <button
+          type="button"
+          onClick={() => addToCart(product, currentFormat, qty)}
+          className="btn-primary flex-1 !py-3 !px-3 !text-xs"
+        >
+          <ShoppingBag className="h-4 w-4" />
+          {lang === 'fr' ? 'Ajouter' : 'Add'}
+        </button>
+        <a
+          href={orderProductUrl(product.nom.fr, currentFormat, qty)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-sun flex-1 !py-3 !px-3 !text-xs"
+        >
+          WhatsApp
+        </a>
+      </div>
     </>
   )
 }

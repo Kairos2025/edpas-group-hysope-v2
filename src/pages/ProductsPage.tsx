@@ -42,14 +42,14 @@ export function ProductsPage() {
         </p>
       </div>
 
-      {/* Category Filter Pills */}
-      <div className="mt-10 flex flex-wrap gap-2.5 border-b border-border pb-6">
+      {/* Horizontally scrollable Category Filter Pills on mobile */}
+      <div className="no-scrollbar -mx-5 mt-8 flex flex-nowrap gap-2 overflow-x-auto border-b border-border px-5 pb-5 sm:mx-0 sm:mt-10 sm:flex-wrap sm:gap-2.5 sm:px-0 sm:pb-6">
         {filters.map((f) => (
           <button
             key={f.id}
             type="button"
             onClick={() => setFilter(f.id)}
-            className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition cursor-pointer ${
+            className={`shrink-0 rounded-full px-4 py-2.5 text-xs font-semibold uppercase tracking-wider transition active:scale-95 cursor-pointer sm:py-2 ${
               filter === f.id
                 ? 'bg-primary text-primary-foreground shadow-sm'
                 : 'border border-border bg-card text-foreground/80 hover:bg-secondary'
@@ -60,7 +60,7 @@ export function ProductsPage() {
         ))}
       </div>
 
-      <div className="mt-16 space-y-24">
+      <div className="mt-12 space-y-16 sm:mt-16 sm:space-y-24">
         {filtered.map((product, index) => (
           <article
             key={product.slug}
@@ -105,11 +105,11 @@ export function ProductsPage() {
                   </span>
                 ))}
               </div>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
                 <button
                   type="button"
                   onClick={() => addToCart(product)}
-                  className="btn-primary"
+                  className="btn-primary w-full sm:w-auto"
                 >
                   <ShoppingBag className="h-4 w-4" />
                   {lang === 'fr' ? 'Ajouter au panier' : 'Add to cart'}
@@ -118,13 +118,13 @@ export function ProductsPage() {
                   href={orderProductUrl(product.nom.fr)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-sun"
+                  className="btn-sun w-full sm:w-auto"
                 >
                   {lang === 'fr' ? 'Commander' : 'Order'}
                 </a>
                 <Link
                   to={`/produits/${product.slug}`}
-                  className="ml-2 border-b border-primary pb-1 text-sm font-semibold uppercase tracking-wider text-primary"
+                  className="w-fit border-b border-primary pb-1 text-sm font-semibold uppercase tracking-wider text-primary sm:ml-2"
                 >
                   {lang === 'fr' ? 'Voir la fiche' : 'View details'}
                 </Link>

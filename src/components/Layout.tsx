@@ -287,10 +287,16 @@ export function Layout({ children }: { children: ReactNode }) {
             </ul>
           </div>
         </div>
-        <p className="border-t border-white/10 py-5 text-center text-xs text-[#C3D3DC]/70">
-          © {new Date().getFullYear()} {SITE.brand} —{' '}
-          {lang === 'fr' ? 'Tous droits réservés.' : 'All rights reserved.'}
-        </p>
+        <div className="border-t border-white/10 px-4 py-5 text-center text-xs text-[#C3D3DC]/70">
+          <p>
+            © {new Date().getFullYear()} {SITE.brand} —{' '}
+            {lang === 'fr' ? 'Tous droits réservés.' : 'All rights reserved.'}
+          </p>
+          <p className="mt-1.5 text-[11px] text-[#C3D3DC]/60">
+            {lang === 'fr' ? 'Construit par' : 'Built by'}{' '}
+            <span className="font-semibold text-white/90">David MBULA</span>
+          </p>
+        </div>
       </footer>
 
       {/* Ergonomic Mobile Bottom Tab Bar (Thumb-zone navigation, Apple HIG inspired) */}

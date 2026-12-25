@@ -32,9 +32,28 @@ export function Layout({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
+      {/* Subtle corporate utility bar (desktop & tablet) */}
+      <div className="hidden border-b border-white/10 bg-[#07120c] text-[11px] text-[#C3D3DC] md:block">
+        <div className="mx-auto flex h-8 max-w-6xl items-center justify-between px-6">
+          <span>{SITE.adresse}</span>
+          <div className="flex items-center gap-4">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#6EE60A]" />
+              {lang === 'fr' ? 'Réponse rapide sous 24h' : 'Fast response within 24h'}
+            </span>
+            <a
+              href={`tel:${SITE.telephone.replace(/ /g, '')}`}
+              className="font-semibold text-white hover:text-[#6EE60A] transition-colors"
+            >
+              {SITE.telephone}
+            </a>
+          </div>
+        </div>
+      </div>
+
       {/* Dark botanical sticky navbar so the official white/silver HYSOPE S.A.S logo shines */}
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0A1A12]/95 text-white backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:h-[72px] sm:px-5">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:h-[72px] sm:px-6">
           <Link to="/" className="flex items-center gap-2 shrink-0" aria-label={SITE.brand}>
             <img
               src={BRAND_ASSETS.logo}
@@ -155,7 +174,7 @@ export function Layout({ children }: { children: ReactNode }) {
       {/* Official ink-dark footer featuring full HYSOPE S.A.S logo */}
       <footer className="bg-[#0A1A12] text-white">
         <div className="stripe h-1.5" />
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-3">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 sm:py-14 lg:grid-cols-3">
           <div>
             <img
               src={BRAND_ASSETS.logo}

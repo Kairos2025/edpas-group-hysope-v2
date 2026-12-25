@@ -8,12 +8,12 @@ export function StoryPage() {
   return (
     <>
       <section className="border-b border-border">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-[1.2fr_1fr] md:py-24">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.2fr_1fr] lg:gap-12 lg:py-24">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-orange">
               {lang === 'fr' ? 'Notre histoire' : 'Our story'}
             </p>
-            <h1 className="mt-5 font-display text-4xl font-medium leading-[1.03] tracking-tight text-primary md:text-6xl">
+            <h1 className="mt-4 font-display text-3xl font-medium leading-[1.06] tracking-tight text-primary sm:mt-5 sm:text-5xl lg:text-6xl">
               {lang === 'fr'
                 ? 'Bâtir ce qui dure. Élever l’ordinaire.'
                 : 'Build what endures. Elevate the everyday.'}
@@ -27,8 +27,8 @@ export function StoryPage() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-14 px-5 py-16 md:grid-cols-[1fr_1.3fr] md:py-24">
-        <div className="md:sticky md:top-24 md:self-start">
+      <section className="mx-auto grid max-w-6xl gap-12 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:py-24">
+        <div className="lg:sticky lg:top-24 lg:self-start">
           <div className="overflow-hidden rounded-2xl border border-border shadow-md">
             <img
               src={SITE.storyImage}
@@ -80,7 +80,7 @@ export function StoryPage() {
         <div className="pointer-events-none absolute -right-16 -bottom-16 opacity-10">
           <img src={BRAND_ASSETS.mark} alt="" className="h-80 w-80 object-contain" />
         </div>
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-2">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-2">
           <div className="overflow-hidden rounded-2xl border border-primary-foreground/15 shadow-xl">
             <img
               src={SITE.heroImage}
@@ -90,16 +90,16 @@ export function StoryPage() {
             />
           </div>
           <div>
-            <h2 className="font-display text-4xl font-medium leading-tight">
+            <h2 className="font-display text-3xl font-medium leading-tight sm:text-4xl">
               {lang === 'fr'
                 ? 'Découvrez les produits nés de cette histoire.'
                 : 'Discover the products born from this story.'}
             </h2>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/produits" className="btn-sun">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Link to="/produits" className="btn-sun w-full sm:w-auto">
                 {lang === 'fr' ? 'Nos produits' : 'Our products'}
               </Link>
-              <Link to="/contact" className="btn-ghost">
+              <Link to="/contact" className="btn-ghost w-full sm:w-auto">
                 {lang === 'fr' ? 'Contactez-nous' : 'Contact us'}
               </Link>
             </div>

@@ -40,8 +40,8 @@ export function ContactPage() {
       </section>
 
       {/* Contact cards */}
-      <section className="mx-auto max-w-6xl px-5 py-16">
-        <div className="grid gap-6 md:grid-cols-3">
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+        <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           <div className="rounded-2xl border border-border bg-card p-6">
             <MapPin className="h-6 w-6 text-orange" />
             <h2 className="mt-4 font-display text-xl font-medium text-primary">
@@ -63,7 +63,7 @@ export function ContactPage() {
               </a>
             </p>
           </div>
-          <div className="rounded-2xl border border-border bg-card p-6">
+          <div className="rounded-2xl border border-border bg-card p-6 sm:col-span-2 lg:col-span-1">
             <MessageCircle className="h-6 w-6 text-orange" />
             <h2 className="mt-4 font-display text-xl font-medium text-primary">WhatsApp</h2>
             <p className="mt-2">
@@ -88,9 +88,14 @@ export function ContactPage() {
         <h2 className="mt-3 font-display text-3xl font-medium text-primary md:text-4xl">
           {lang === 'fr' ? 'Ce que disent nos clients' : 'What our customers say'}
         </h2>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {TESTIMONIALS.map((t) => (
-            <figure key={t.nom} className="rounded-2xl border border-border bg-card p-6">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          {TESTIMONIALS.map((t, idx) => (
+            <figure
+              key={t.nom}
+              className={`rounded-2xl border border-border bg-card p-6 ${
+                idx === 2 ? 'sm:col-span-2 lg:col-span-1' : ''
+              }`}
+            >
               <div className="flex gap-1 text-orange">
                 {Array.from({ length: t.rating }).map((_, idx) => (
                   <Star key={idx} className="h-4 w-4 fill-current" />
@@ -132,7 +137,7 @@ export function ContactPage() {
       </section>
 
       {/* FAQ Accordion */}
-      <section className="mx-auto max-w-4xl px-5 py-16 md:py-24">
+      <section className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 md:py-24">
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-orange">FAQ</p>
         <h2 className="mt-3 font-display text-3xl font-medium text-primary md:text-4xl">
           {lang === 'fr' ? 'Questions fréquentes' : 'Frequently asked questions'}
@@ -145,7 +150,7 @@ export function ContactPage() {
                 <button
                   type="button"
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-display text-lg font-medium text-primary hover:bg-secondary/40 cursor-pointer"
+                  className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left font-display text-base font-medium text-primary hover:bg-secondary/40 cursor-pointer sm:px-6 sm:py-5 sm:text-lg"
                 >
                   {faq.q[lang]}
                   <ChevronDown
@@ -155,7 +160,7 @@ export function ContactPage() {
                   />
                 </button>
                 {isOpen && (
-                  <p className="px-6 pb-5 text-sm leading-relaxed text-muted-foreground">
+                  <p className="px-4 pb-4 text-sm leading-relaxed text-muted-foreground sm:px-6 sm:pb-5">
                     {faq.a[lang]}
                   </p>
                 )}

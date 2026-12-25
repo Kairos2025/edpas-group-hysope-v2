@@ -26,16 +26,16 @@ export function ServicesPage() {
     <>
       <section className="hysope-hero-bg relative overflow-hidden text-white">
         <div className="pointer-events-none absolute -right-12 top-0 opacity-10">
-          <img src={BRAND_ASSETS.mark} alt="" className="h-72 w-72 object-contain" />
+          <img src={BRAND_ASSETS.mark} alt="" className="h-56 w-56 object-contain sm:h-72 sm:w-72" />
         </div>
-        <div className="relative mx-auto max-w-6xl px-5 py-16 md:py-20">
+        <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 md:py-20">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-sun">
             {lang === 'fr' ? 'Nos services' : 'Our services'}
           </p>
-          <h1 className="mt-6 max-w-3xl font-display text-4xl font-medium leading-tight md:text-5xl">
+          <h1 className="mt-4 max-w-3xl font-display text-3xl font-medium leading-tight sm:mt-6 sm:text-4xl md:text-5xl">
             {lang === 'fr' ? 'Ce que HYSOPE fait pour vous.' : 'What HYSOPE does for you.'}
           </h1>
-          <p className="mt-6 max-w-xl text-lg opacity-85">
+          <p className="mt-4 max-w-xl text-base text-[#C3D3DC] sm:mt-6 sm:text-lg">
             {lang === 'fr'
               ? 'Au-delà de nos produits, le groupe travaille aussi avec les entreprises et les particuliers.'
               : 'Beyond our product range, the group also partners closely with businesses and households.'}
@@ -43,51 +43,53 @@ export function ServicesPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-16 md:py-24">
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 md:py-24">
         <ol className="divide-y divide-border border-y border-border">
           {SERVICES.map((service, idx) => (
             <li
               key={service.id}
-              className="grid gap-6 py-10 md:grid-cols-[4rem_1fr_1.4fr_12rem] md:items-start md:gap-8"
+              className="grid gap-5 py-8 sm:py-10 md:grid-cols-[3.5rem_1fr] lg:grid-cols-[3.5rem_1fr_1.5fr_11.5rem] lg:items-start lg:gap-8"
             >
               <span className="font-display text-2xl font-semibold text-orange">
                 0{idx + 1}
               </span>
-              <h2 className="font-display text-3xl font-medium text-primary">
+              <h2 className="font-display text-2xl font-medium text-primary sm:text-3xl">
                 {service.nom[lang]}
               </h2>
-              <div>
-                <p className="text-lg leading-relaxed text-muted-foreground">
+              <div className="md:col-start-2 lg:col-start-auto">
+                <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
                   {service.texte[lang]}
                 </p>
                 <ul className="mt-4 space-y-2 text-sm">
                   {service.details[lang].map((d) => (
-                    <li key={d} className="flex items-center gap-2 text-foreground/85">
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-primary" />
-                      {d}
+                    <li key={d} className="flex items-start gap-2 text-foreground/85">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                      <span>{d}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-              {service.ctaType === 'products' ? (
-                <Link
-                  to="/produits"
-                  className="btn-primary !px-4 !py-2.5 !text-xs w-fit"
-                >
-                  {lang === 'fr' ? 'Voir nos produits' : 'See products'}
-                </Link>
-              ) : (
-                <a
-                  href={whatsappUrl(
-                    `Bonjour HYSOPE, je souhaite un renseignement sur votre service : ${service.nom.fr}.`
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-sun !px-4 !py-2.5 !text-xs w-fit"
-                >
-                  {lang === 'fr' ? 'Nous écrire' : 'Message us'}
-                </a>
-              )}
+              <div className="md:col-start-2 lg:col-start-auto lg:justify-self-end">
+                {service.ctaType === 'products' ? (
+                  <Link
+                    to="/produits"
+                    className="btn-primary !px-5 !py-2.5 !text-xs w-full sm:w-fit"
+                  >
+                    {lang === 'fr' ? 'Voir nos produits' : 'See products'}
+                  </Link>
+                ) : (
+                  <a
+                    href={whatsappUrl(
+                      `Bonjour HYSOPE, je souhaite un renseignement sur votre service : ${service.nom.fr}.`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-sun !px-5 !py-2.5 !text-xs w-full sm:w-fit"
+                  >
+                    {lang === 'fr' ? 'Nous écrire' : 'Message us'}
+                  </a>
+                )}
+              </div>
             </li>
           ))}
         </ol>
@@ -95,7 +97,7 @@ export function ServicesPage() {
 
       {/* Interactive B2B Quote Request Form */}
       <section className="bg-secondary/70 border-t border-border">
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-2 md:py-20">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:gap-12 lg:py-20">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-orange">
               {lang === 'fr' ? 'Devis rapide' : 'Quick quote'}

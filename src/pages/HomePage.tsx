@@ -199,7 +199,7 @@ export function HomePage() {
 
       {/* About & Business Pillars */}
       <section className="border-y border-border bg-secondary/55">
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-2 md:py-24">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:gap-12 lg:py-24">
           <div className="reveal">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-orange">
               {lang === 'fr' ? 'À propos' : 'About'}
@@ -253,8 +253,8 @@ export function HomePage() {
       </section>
 
       {/* Minimalist, premium Founders Story Preview */}
-      <section className="mx-auto max-w-6xl px-5 py-24 md:py-28">
-        <div className="reveal grid items-center gap-14 md:grid-cols-[0.9fr_1.1fr]">
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 md:py-28">
+        <div className="reveal grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
           <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
             <img
               src={SITE.storyImage}
@@ -310,11 +310,13 @@ export function HomePage() {
               {lang === 'fr' ? 'Ce que disent nos clients' : 'What our customers say'}
             </h2>
           </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {TESTIMONIALS.map((t) => (
+          <div className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+            {TESTIMONIALS.map((t, idx) => (
               <figure
                 key={t.nom}
-                className="reveal flex flex-col justify-between rounded-2xl border border-primary-foreground/15 bg-primary-foreground/5 p-6"
+                className={`reveal flex flex-col justify-between rounded-2xl border border-primary-foreground/15 bg-primary-foreground/5 p-6 ${
+                  idx === 2 ? 'sm:col-span-2 lg:col-span-1' : ''
+                }`}
               >
                 <div>
                   <div className="flex gap-1 text-sun">

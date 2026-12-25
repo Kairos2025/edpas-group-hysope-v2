@@ -21,7 +21,7 @@ export function ProductDetailPage() {
   return (
     <>
       <section className={`theme-${product.theme}`}>
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-2 md:py-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-2 lg:gap-12 lg:py-20">
           <div>
             <Link
               to="/produits"
@@ -69,7 +69,7 @@ export function ProductDetailPage() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-[1.2fr_1fr]">
+      <section className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
         <div>
           <h2 className="font-display text-3xl font-semibold text-primary">
             {lang === 'fr' ? 'Le produit' : 'About this product'}
@@ -105,7 +105,7 @@ export function ProductDetailPage() {
           </div>
         </div>
 
-        <div className="h-fit rounded-2xl border border-border bg-card p-6 shadow-sm md:sticky md:top-24">
+        <div className="h-fit rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6 lg:sticky lg:top-24">
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-orange">
             {lang === 'fr' ? 'Commander' : 'Order'}
           </p>

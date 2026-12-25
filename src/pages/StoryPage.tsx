@@ -13,16 +13,16 @@ export function StoryPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-orange">
               {lang === 'fr' ? 'Notre histoire' : 'Our story'}
             </p>
-            <h1 className="mt-5 font-display text-4xl font-medium leading-[1.03] text-primary md:text-6xl">
+            <h1 className="mt-5 font-display text-4xl font-medium leading-[1.03] tracking-tight text-primary md:text-6xl">
               {lang === 'fr'
-                ? "Une initiative de couple, née du besoin d'entreprendre."
-                : 'A family initiative born from the drive to build.'}
+                ? 'Bâtir ce qui dure. Élever l’ordinaire.'
+                : 'Build what endures. Elevate the everyday.'}
             </h1>
           </div>
           <p className="self-end text-lg leading-relaxed text-muted-foreground">
             {lang === 'fr'
-              ? "HYSOPE est l'initiative d'Eddy et Pascaline Mushamalirwa. Portés par le souci du bien-être au quotidien, ils ont décidé de transformer des saveurs familières en produits durables."
-              : 'HYSOPE is the initiative of Eddy and Pascaline Mushamalirwa. Driven by everyday wellbeing, they transformed familiar flavors into lasting products.'}
+              ? 'Né de la vision d’Eddy et Pascaline Mushamalirwa, HYSOPE S.A.S réunit exigence, sens du service et savoir-faire local pour façonner une référence congolaise durable.'
+              : 'Born from the vision of Eddy and Pascaline Mushamalirwa, HYSOPE S.A.S unites rigor, service, and local craftsmanship to build an enduring Congolese benchmark.'}
           </p>
         </div>
       </section>
@@ -63,14 +63,14 @@ export function StoryPage() {
             </li>
           ))}
 
-          <li className="rounded-r-2xl border-l-4 border-sun bg-secondary/50 p-6">
-            <blockquote className="font-display text-2xl italic leading-snug text-primary">
+          <li className="border-l-2 border-[#6EE60A] pl-6 py-2">
+            <blockquote className="font-display text-2xl italic leading-snug text-primary md:text-3xl">
               {lang === 'fr'
-                ? '« Transformer des saveurs que nos familles connaissent et aiment en une entreprise durable au service de Kinshasa. »'
-                : '“Turning the flavors our families know and love into a lasting enterprise serving Kinshasa.”'}
+                ? '« L’ambition n’a pas besoin de bruit. Elle se mesure à la constance, au respect et à la qualité de ce que l’on laisse derrière soi. »'
+                : '“Ambition needs no noise. It is measured in consistency, respect, and the quality of what we leave behind.”'}
             </blockquote>
-            <p className="mt-3 text-sm font-medium text-muted-foreground">
-              — {SITE.founders}, {lang === 'fr' ? 'fondateurs de HYSOPE' : 'founders of HYSOPE'}
+            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+              — {SITE.founders}, {lang === 'fr' ? 'fondateurs de HYSOPE S.A.S' : 'founders of HYSOPE S.A.S'}
             </p>
           </li>
         </ol>

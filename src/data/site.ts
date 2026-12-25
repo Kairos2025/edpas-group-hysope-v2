@@ -227,17 +227,17 @@ export const PRODUCTS: Product[] = [
 
 export const SERVICES: ServiceItem[] = [
   {
-    id: 'agroalimentaire',
-    nom: { fr: 'Agroalimentaire', en: 'Food & Beverages' },
+    id: 'fournitures',
+    nom: { fr: 'Fournitures et autres', en: 'General Supplies & More' },
     texte: {
-      fr: "La fabrication et la vente de nos produits : jus gingembre-citron au miel, jus multifruits, pâte d'arachide et thé aux épices.",
-      en: 'Production and sale of our signature range: ginger-lemon-honey juice, multifruit juice, peanut paste, and spiced tea.',
+      fr: 'Nous fournissons des biens sur demande, aux entreprises comme aux particuliers.',
+      en: 'We source and deliver goods on demand for both corporate clients and private households.',
     },
     details: {
-      fr: ['Vente aux particuliers & familles', 'Approvisionnement pour commerces & hôtels', 'Commandes groupées pour événements'],
-      en: ['Direct retail for households', 'Supply for grocery stores & hotels', 'Bulk orders for events'],
+      fr: ['Recherche et approvisionnement sur mesure', 'Devis rapide via WhatsApp', 'Service souple pour entreprises & particuliers'],
+      en: ['Custom sourcing & procurement', 'Fast quotes via WhatsApp', 'Flexible service for B2B & B2C'],
     },
-    ctaType: 'products',
+    ctaType: 'quote',
   },
   {
     id: 'sous-traitance',
@@ -253,17 +253,17 @@ export const SERVICES: ServiceItem[] = [
     ctaType: 'quote',
   },
   {
-    id: 'fournitures',
-    nom: { fr: 'Fournitures et autres', en: 'General Supplies & More' },
+    id: 'agroalimentaire',
+    nom: { fr: 'Agroalimentaire', en: 'Food & Beverages' },
     texte: {
-      fr: 'Nous fournissons des biens sur demande, aux entreprises comme aux particuliers.',
-      en: 'We source and deliver goods on demand for both corporate clients and private households.',
+      fr: "La fabrication et la vente de nos produits : jus gingembre-citron au miel, jus multifruits, pâte d'arachide et thé aux épices.",
+      en: 'Production and sale of our signature range: ginger-lemon-honey juice, multifruit juice, peanut paste, and spiced tea.',
     },
     details: {
-      fr: ['Recherche et approvisionnement sur mesure', 'Devis rapide via WhatsApp', 'Service souple pour entreprises & particuliers'],
-      en: ['Custom sourcing & procurement', 'Fast quotes via WhatsApp', 'Flexible service for B2B & B2C'],
+      fr: ['Vente aux particuliers & familles', 'Approvisionnement pour commerces & hôtels', 'Commandes groupées pour événements'],
+      en: ['Direct retail for households', 'Supply for grocery stores & hotels', 'Bulk orders for events'],
     },
-    ctaType: 'quote',
+    ctaType: 'products',
   },
 ]
 
@@ -307,34 +307,34 @@ export const PARTNERS: Partner[] = [
 export const TIMELINE = [
   {
     step: '01',
-    title: { fr: "Le besoin d'entreprendre", en: 'The drive to build' },
+    title: { fr: 'L’audace de bâtir', en: 'The audacity to build' },
     desc: {
-      fr: "Comme beaucoup de familles, Eddy et Pascaline voulaient construire quelque chose par eux-mêmes : une activité qui leur ressemble et qui crée de la valeur autour d'eux.",
-      en: 'Like many families, Eddy and Pascaline wanted to build something of their own—a venture that reflects their values and creates opportunity around them.',
+      fr: 'Ne pas attendre que les standards changent — les créer. HYSOPE S.A.S est né d’une conviction claire : l’excellence locale peut rivaliser avec les plus grandes exigences.',
+      en: 'Never wait for standards to rise—set them. HYSOPE S.A.S began with a clear conviction: local excellence can meet the highest benchmarks.',
     },
   },
   {
     step: '02',
-    title: { fr: "Partir de ce qu'on connaît", en: 'Starting from familiar roots' },
+    title: { fr: 'L’essentiel, sublimé', en: 'The essential, elevated' },
     desc: {
-      fr: "Attachés au bien-être de leur famille et de leur entourage, ils se sont tournés vers ce qu'ils avaient sous la main : le gingembre, les fruits, l'arachide, les épices. Des produits du quotidien, présents dans toutes les cuisines.",
-      en: 'Committed to the wellbeing of their family and community, they turned to what they knew best: ginger, fruits, peanuts, and spices—everyday staples of every kitchen.',
+      fr: 'Fournir avec rigueur. Mobiliser les talents avec respect. Transformer nos richesses avec exigence. Trois leviers complémentaires, une seule promesse : la fiabilité.',
+      en: 'Supply with rigor. Mobilize talent with respect. Craft our resources with precision. Three complementary pillars, one promise: reliability.',
     },
   },
   {
     step: '03',
-    title: { fr: 'Un premier produit', en: 'A first signature product' },
+    title: { fr: 'Une signature née d’un geste', en: 'A signature born from craft' },
     desc: {
-      fr: "Le thé aux épices — gingembre, clou de girofle et poivre noir — a été le point de départ. Puis d'autres idées ont suivi.",
-      en: 'The spiced tea—ginger, clove, and black pepper—was the starting point. Soon, more recipes followed.',
+      fr: 'Du premier thé aux épices — gingembre, girofle, poivre noir — à la fourniture sur mesure et à la sous-traitance, chaque activité obéit à la même discipline.',
+      en: 'From our first spiced tea—ginger, clove, black pepper—to tailored procurement and workforce solutions, every division follows the same discipline.',
     },
   },
   {
     step: '04',
-    title: { fr: 'Un groupe, plusieurs activités', en: 'One group, multiple activities' },
+    title: { fr: 'Une maison congolaise d’avenir', en: 'A Congolese house built for tomorrow' },
     desc: {
-      fr: "Aujourd'hui, HYSOPE réunit quatre produits agroalimentaires phares ainsi que des services de sous-traitance et de fourniture de biens pour accompagner entreprises et particuliers.",
-      en: 'Today, HYSOPE unites four flagship food & beverage products alongside workforce outsourcing and general supply services for businesses and households.',
+      fr: 'Aujourd’hui, HYSOPE S.A.S accompagne les entreprises et les foyers de Kinshasa avec une ambition simple et durable : élever le standard, un engagement à la fois.',
+      en: 'Today, HYSOPE S.A.S serves Kinshasa’s businesses and households with a lasting ambition: raise the standard, one commitment at a time.',
     },
   },
 ]

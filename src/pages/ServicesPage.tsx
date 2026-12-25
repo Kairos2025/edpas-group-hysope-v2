@@ -7,7 +7,7 @@ import { BRAND_ASSETS, SERVICES, whatsappUrl } from '../data/site'
 export function ServicesPage() {
   const { lang } = useApp()
   const [company, setCompany] = useState('')
-  const [serviceType, setServiceType] = useState('Sous-traitance')
+  const [serviceType, setServiceType] = useState('Fournitures et autres')
   const [need, setNeed] = useState('')
 
   const handleSubmit = (e: FormEvent) => {

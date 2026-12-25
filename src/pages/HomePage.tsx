@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, CheckCircle2, ShoppingBag, Star } from 'lucide-react'
+import { ArrowUpRight, ShoppingBag, Star } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 import { useReveal } from '../components/Reveal'
 import { BRAND_ASSETS, PARTNERS, PRODUCTS, SERVICES, SITE, TESTIMONIALS, whatsappUrl } from '../data/site'
@@ -209,8 +209,8 @@ export function HomePage() {
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
               {lang === 'fr'
-                ? 'HYSOPE est un groupe congolais installé à Kinshasa. Nos activités réunissent l’agroalimentaire, la mise à disposition de main-d’œuvre et la fourniture de biens. Nous travaillons avec les entreprises et les particuliers selon leurs besoins.'
-                : 'HYSOPE is a Congolese group based in Kinshasa. Our activities unite food & beverages, workforce outsourcing, and general supplies. We serve businesses and households according to their needs.'}
+                ? 'HYSOPE S.A.S est un groupe congolais installé à Kinshasa. Nos activités réunissent la fourniture de biens, la mise à disposition de main-d’œuvre et l’agroalimentaire. Nous accompagnons entreprises et particuliers avec exigence.'
+                : 'HYSOPE S.A.S is a Congolese group based in Kinshasa. Our activities unite general supplies, workforce outsourcing, and food & beverages—built to serve businesses and households with rigor.'}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/services" className="btn-primary">
@@ -252,52 +252,50 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Founders Story Preview */}
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-2 md:py-24">
-        <div className="reveal overflow-hidden rounded-2xl border border-border shadow-md">
-          <img
-            src={SITE.storyImage}
-            alt={lang === 'fr' ? 'Infusion HYSOPE aux épices' : 'HYSOPE spiced infusion'}
-            loading="lazy"
-            className="aspect-[4/3] w-full object-cover"
-          />
-        </div>
-        <div className="reveal">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-orange">
-            {lang === 'fr' ? 'Notre histoire' : 'Our story'}
-          </p>
-          <h2 className="mt-4 font-display text-4xl font-medium leading-tight text-primary">
-            {lang === 'fr'
-              ? "L'initiative d'Eddy et Pascaline Mushamalirwa."
-              : 'The initiative of Eddy and Pascaline Mushamalirwa.'}
-          </h2>
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            {lang === 'fr'
-              ? 'Portés par le besoin d’entreprendre et inspirés par le bien-être, Eddy et Pascaline Mushamalirwa sont à l’origine de HYSOPE. Une initiative qui rassemble aujourd’hui plusieurs activités, au service des entreprises et des particuliers.'
-              : 'Driven by entrepreneurship and inspired by everyday wellbeing, Eddy and Pascaline Mushamalirwa founded HYSOPE—an initiative that now brings together multiple businesses serving enterprises and families.'}
-          </p>
-          <ul className="mt-6 space-y-2.5 text-sm text-foreground/85">
-            {(lang === 'fr'
-              ? [
-                  'Ancré à Maccampagne, Ngaliema — Kinshasa',
-                  'Saveurs familières et savoir-faire local',
-                  'Service réactif pour particuliers & entreprises',
-                ]
-              : [
-                  'Rooted in Maccampagne, Ngaliema — Kinshasa',
-                  'Familiar flavors and local craftsmanship',
-                  'Responsive service for households & businesses',
-                ]
-            ).map((point) => (
-              <li key={point} className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-primary" />
-                {point}
-              </li>
-            ))}
-          </ul>
-          <Link to="/histoire" className="btn-sun mt-8">
-            {lang === 'fr' ? 'Découvrir notre parcours' : 'Discover our journey'}
-          </Link>
+      {/* Minimalist, premium Founders Story Preview */}
+      <section className="mx-auto max-w-6xl px-5 py-24 md:py-28">
+        <div className="reveal grid items-center gap-14 md:grid-cols-[0.9fr_1.1fr]">
+          <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+            <img
+              src={SITE.storyImage}
+              alt={lang === 'fr' ? 'Infusion HYSOPE aux épices' : 'HYSOPE spiced infusion'}
+              loading="lazy"
+              className="aspect-[4/5] w-full object-cover"
+            />
+          </div>
+
+          <div className="max-w-xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#669933]">
+              {lang === 'fr' ? 'Notre histoire' : 'Our story'}
+            </p>
+            <h2 className="mt-5 font-display text-4xl font-medium leading-[1.08] tracking-tight text-primary md:text-5xl">
+              {lang === 'fr'
+                ? 'Bâtir ce qui dure. Élever l’ordinaire.'
+                : 'Build what endures. Elevate the everyday.'}
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+              {lang === 'fr'
+                ? 'Né de la vision d’Eddy et Pascaline Mushamalirwa, HYSOPE S.A.S est plus qu’une entreprise : une maison congolaise dédiée à l’excellence, du premier geste à la livraison.'
+                : 'Born from the vision of Eddy and Pascaline Mushamalirwa, HYSOPE S.A.S is more than a company—it is a Congolese house built on quiet excellence, from craft to delivery.'}
+            </p>
+            <blockquote className="mt-8 border-l-2 border-[#6EE60A] pl-5 font-display text-xl italic leading-snug text-primary/90">
+              {lang === 'fr'
+                ? '« L’ambition n’a pas besoin de bruit. Elle se mesure à la constance. »'
+                : '“Ambition needs no noise. It is measured in consistency.”'}
+            </blockquote>
+            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+              — {SITE.founders}
+            </p>
+            <div className="mt-9">
+              <Link
+                to="/histoire"
+                className="inline-flex items-center gap-3 border-b-2 border-primary pb-1.5 text-sm font-semibold uppercase tracking-[0.18em] text-primary transition hover:border-[#669933] hover:text-[#669933]"
+              >
+                {lang === 'fr' ? 'Découvrir notre manifeste' : 'Read our manifesto'}
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 

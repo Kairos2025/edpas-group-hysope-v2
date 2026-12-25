@@ -38,14 +38,8 @@ export function HomePage() {
         </div>
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-14 pt-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:pb-20 lg:pt-20">
           <div>
-            <p className="rise inline-flex items-center gap-2 rounded-full border border-[#6EE60A]/40 bg-[#17430A]/70 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6EE60A] sm:px-3.5 sm:text-xs">
-              <img src={BRAND_ASSETS.mark} alt="" className="h-4 w-4 object-contain" />
-              {lang === 'fr'
-                ? 'HYSOPE S.A.S — Kinshasa, RD Congo'
-                : 'HYSOPE S.A.S — Kinshasa, DR Congo'}
-            </p>
             <h1
-              className="rise mt-5 font-display text-[2.15rem] font-medium leading-[1.06] sm:mt-6 sm:text-5xl lg:text-[4.4rem]"
+              className="rise font-display text-[2.15rem] font-medium leading-[1.06] sm:text-5xl lg:text-[4.4rem]"
               style={{ animationDelay: '0.08s' }}
             >
               {lang === 'fr'

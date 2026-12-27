@@ -200,17 +200,22 @@ export function HomePage() {
               </p>
               <h2 className="mt-4 font-display text-3xl font-medium leading-tight sm:text-4xl lg:text-5xl">
                 {lang === 'fr'
-                  ? 'Protocole Événementiel & Protocole d’État.'
-                  : 'Event Protocol & State Protocol.'}
+                  ? 'Protocole Événementiel, Protocole d’État & Maintenance.'
+                  : 'Event Protocol, State Protocol & Maintenance.'}
               </h2>
               <p className="mt-5 text-base leading-relaxed text-[#C3D3DC] sm:text-lg">
                 {lang === 'fr'
-                  ? 'Au-delà de la main-d’œuvre qualifiée, nos équipes maîtrisent l’art du cérémonial, de la préséance et de l’accueil VIP aux standards internationaux.'
-                  : 'Beyond vetted workforce staffing, our teams master ceremonial discipline, order of precedence, and VIP hospitality to international standards.'}
+                  ? 'Au-delà de la main-d’œuvre qualifiée, nos équipes assurent le cérémonial VIP, le protocole officiel et la maintenance technique fiable de vos installations.'
+                  : 'Beyond vetted workforce staffing, our teams deliver VIP ceremonies, official state protocol, and reliable technical maintenance for your facilities.'}
               </p>
-              <div className="mt-7 grid gap-4 sm:grid-cols-2">
-                {PROTOCOL_TIERS.map((tier) => (
-                  <div key={tier.id} className="rounded-2xl border border-white/15 bg-white/[0.05] p-5 backdrop-blur-sm">
+              <div className="mt-7 grid gap-3.5 sm:grid-cols-2">
+                {PROTOCOL_TIERS.map((tier, idx) => (
+                  <div
+                    key={tier.id}
+                    className={`rounded-2xl border border-white/15 bg-white/[0.05] p-5 backdrop-blur-sm ${
+                      idx === 2 ? 'sm:col-span-2' : ''
+                    }`}
+                  >
                     <span className="inline-block rounded-full bg-[#6EE60A]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#6EE60A]">
                       {tier.badge[lang]}
                     </span>
@@ -221,7 +226,7 @@ export function HomePage() {
               </div>
               <div className="mt-8">
                 <Link to="/services" className="btn-sun w-full sm:w-auto">
-                  {lang === 'fr' ? 'Découvrir nos protocoles' : 'Discover our protocols'}
+                  {lang === 'fr' ? 'Découvrir ce pôle' : 'Explore this division'}
                 </Link>
               </div>
             </div>

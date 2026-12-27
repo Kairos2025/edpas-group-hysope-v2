@@ -92,8 +92,8 @@ export function ServicesPage() {
               </p>
               <h2 className="mt-3 font-display text-3xl font-medium sm:text-4xl lg:text-5xl">
                 {lang === 'fr'
-                  ? 'Sous-traitance, Protocole Événementiel & Protocole d’État.'
-                  : 'Workforce, Event Protocol & State Protocol.'}
+                  ? 'Sous-traitance, Protocoles & Maintenance.'
+                  : 'Workforce, Protocols & Maintenance.'}
               </h2>
             </div>
             <img
@@ -103,11 +103,13 @@ export function ServicesPage() {
             />
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {PROTOCOL_TIERS.map((tier) => (
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {PROTOCOL_TIERS.map((tier, idx) => (
               <div
                 key={tier.id}
-                className="flex flex-col justify-between rounded-2xl border border-white/15 bg-white/[0.04] p-6 backdrop-blur-sm sm:p-8"
+                className={`flex flex-col justify-between rounded-2xl border border-white/15 bg-white/[0.04] p-6 backdrop-blur-sm sm:p-7 ${
+                  idx === 2 ? 'md:col-span-2 lg:col-span-1' : ''
+                }`}
               >
                 <div>
                   <span className="inline-block rounded-full bg-[#6EE60A]/15 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-[#6EE60A]">
@@ -136,7 +138,7 @@ export function ServicesPage() {
                   rel="noopener noreferrer"
                   className="btn-sun mt-8 w-full sm:w-fit"
                 >
-                  {lang === 'fr' ? 'Réserver ce protocole' : 'Book this protocol'}
+                  {lang === 'fr' ? 'Demander ce service' : 'Request this service'}
                 </a>
               </div>
             ))}
@@ -249,6 +251,9 @@ export function ServicesPage() {
                 </option>
                 <option value="Protocole d'État">
                   {lang === 'fr' ? 'Protocole d’État' : 'State Protocol'}
+                </option>
+                <option value="Maintenance">
+                  {lang === 'fr' ? 'Maintenance' : 'Maintenance'}
                 </option>
               </select>
             </div>

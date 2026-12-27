@@ -254,22 +254,22 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'sous-traitance',
-    nom: { fr: 'Sous-traitance & Protocole', en: 'Workforce & Protocol Excellence' },
+    nom: { fr: 'Sous-traitance, Protocole & Maintenance', en: 'Workforce, Protocol & Maintenance' },
     texte: {
-      fr: 'De la main-d’œuvre qualifiée au protocole de haut niveau : nous orchestrons le Protocole Événementiel, le Protocole d’État et le déploiement de personnel pour vos opérations et cérémonies.',
-      en: 'From vetted operational teams to world-class protocol: we deliver Event Protocol, State Protocol, and corporate staffing engineered for high-stakes operations and ceremonies.',
+      fr: 'De la main-d’œuvre qualifiée au protocole de haut niveau et à la maintenance technique : nous orchestrons le Protocole Événementiel, le Protocole d’État et l’entretien fiable de vos installations.',
+      en: 'From vetted teams to world-class protocol and technical maintenance: we deliver Event Protocol, State Protocol, and reliable facility upkeep.',
     },
     details: {
       fr: [
         'Protocole Événementiel : sommets, galas, lancements & accueil VIP',
         'Protocole d’État : cérémonies officielles, préséance & délégations',
-        'Hôtesses & hôtes bilingues formés à l’étiquette internationale',
+        'Maintenance : préventive, corrective, électricité, froid & locaux',
         'Main-d’œuvre dédiée, ponctuelle ou contractuelle, encadrée',
       ],
       en: [
         'Event Protocol: summits, galas, launches & VIP guest flow',
         'State Protocol: official ceremonies, precedence & delegations',
-        'Bilingual hosts & hostesses trained in international etiquette',
+        'Maintenance: preventive, corrective, electrical, HVAC & facilities',
         'Dedicated short-term or contracted workforce with supervision',
       ],
     },
@@ -342,6 +342,29 @@ export const PROTOCOL_TIERS: ProtocolTier[] = [
         'Reception of delegations, embassies & dignitaries',
         'Discreet coordination with security & official press',
         'Seasoned masters of ceremony & protocol officers',
+      ],
+    },
+  },
+  {
+    id: 'maintenance',
+    badge: { fr: 'Technique & Locaux', en: 'Technical & Facilities' },
+    title: { fr: 'Maintenance', en: 'Maintenance' },
+    subtitle: {
+      fr: 'Entretien préventif et correctif pour garantir la continuité, la sécurité et la performance de vos bureaux, hôtels, sites commerciaux et résidences.',
+      en: 'Preventive and corrective maintenance ensuring continuity, safety, and peak performance for your offices, hotels, commercial sites, and residences.',
+    },
+    points: {
+      fr: [
+        'Maintenance électrique, plomberie & climatisation (froid)',
+        'Entretien général des bâtiments, bureaux & espaces VIP',
+        'Contrats mensuels de suivi préventif ou interventions rapides',
+        'Équipes techniques qualifiées et rapport d’intervention',
+      ],
+      en: [
+        'Electrical, plumbing & HVAC (air conditioning) servicing',
+        'General upkeep for buildings, offices & VIP venues',
+        'Monthly preventive contracts or rapid on-call repairs',
+        'Qualified technicians with clear service reporting',
       ],
     },
   },

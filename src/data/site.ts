@@ -64,6 +64,9 @@ export const SITE = {
   ],
   heroImage: '/images/hero-gamme.webp',
   storyImage: '/images/infusion.webp',
+  fournituresHeroImage: '/images/fournitures-hero.jpg',
+  fournituresBureauImage: '/images/fournitures-bureau.jpg',
+  protocoleImage: '/images/protocole-vip.jpg',
 }
 
 export function whatsappUrl(message?: string): string {
@@ -228,27 +231,47 @@ export const PRODUCTS: Product[] = [
 export const SERVICES: ServiceItem[] = [
   {
     id: 'fournitures',
-    nom: { fr: 'Fournitures et autres', en: 'General Supplies & More' },
+    nom: { fr: 'Fournitures et autres', en: 'General Supplies & Procurement' },
     texte: {
-      fr: 'Nous fournissons des biens sur demande, aux entreprises comme aux particuliers.',
-      en: 'We source and deliver goods on demand for both corporate clients and private households.',
+      fr: 'Notre cœur de métier : nous sourçons, équipons et livrons des biens sur mesure pour les institutions, entreprises et particuliers — avec rapidité, traçabilité et exigence.',
+      en: 'Our flagship division: we source, equip, and deliver tailored goods for institutions, corporations, and households—with speed, traceability, and rigor.',
     },
     details: {
-      fr: ['Recherche et approvisionnement sur mesure', 'Devis rapide via WhatsApp', 'Service souple pour entreprises & particuliers'],
-      en: ['Custom sourcing & procurement', 'Fast quotes via WhatsApp', 'Flexible service for B2B & B2C'],
+      fr: [
+        'Fournitures de bureau, matériel informatique & consommables',
+        'Équipements professionnels, EPI & approvisionnement logistique',
+        'Sourcing international & local sur cahier des charges',
+        'Devis structuré sous 24h et livraison suivie à Kinshasa',
+      ],
+      en: [
+        'Office supplies, IT hardware & corporate consumables',
+        'Industrial gear, PPE & operational logistics procurement',
+        'Local & international sourcing to specification',
+        'Structured quotes within 24h & tracked Kinshasa delivery',
+      ],
     },
     ctaType: 'quote',
   },
   {
     id: 'sous-traitance',
-    nom: { fr: 'Sous-traitance', en: 'Workforce Outsourcing' },
+    nom: { fr: 'Sous-traitance & Protocole', en: 'Workforce & Protocol Excellence' },
     texte: {
-      fr: "Nous mettons de la main-d'œuvre à la disposition des entreprises. Parlez-nous de votre besoin, nous vous dirons ce que nous pouvons faire.",
-      en: 'We provide reliable manpower solutions for businesses. Share your operational needs and our team will tailor a response.',
+      fr: 'De la main-d’œuvre qualifiée au protocole de haut niveau : nous orchestrons le Protocole Événementiel, le Protocole d’État et le déploiement de personnel pour vos opérations et cérémonies.',
+      en: 'From vetted operational teams to world-class protocol: we deliver Event Protocol, State Protocol, and corporate staffing engineered for high-stakes operations and ceremonies.',
     },
     details: {
-      fr: ['Personnel ponctuel ou régulier', 'Suivi réactif et interlocuteur dédié', 'Adapté aux besoins des entreprises à Kinshasa'],
-      en: ['Short-term or ongoing staffing', 'Responsive supervision & single point of contact', 'Tailored for Kinshasa-based enterprises'],
+      fr: [
+        'Protocole Événementiel : sommets, galas, lancements & accueil VIP',
+        'Protocole d’État : cérémonies officielles, préséance & délégations',
+        'Hôtesses & hôtes bilingues formés à l’étiquette internationale',
+        'Main-d’œuvre dédiée, ponctuelle ou contractuelle, encadrée',
+      ],
+      en: [
+        'Event Protocol: summits, galas, launches & VIP guest flow',
+        'State Protocol: official ceremonies, precedence & delegations',
+        'Bilingual hosts & hostesses trained in international etiquette',
+        'Dedicated short-term or contracted workforce with supervision',
+      ],
     },
     ctaType: 'quote',
   },
@@ -264,6 +287,94 @@ export const SERVICES: ServiceItem[] = [
       en: ['Direct retail for households', 'Supply for grocery stores & hotels', 'Bulk orders for events'],
     },
     ctaType: 'products',
+  },
+]
+
+export interface ProtocolTier {
+  id: string
+  badge: Record<Lang, string>
+  title: Record<Lang, string>
+  subtitle: Record<Lang, string>
+  points: Record<Lang, string[]>
+}
+
+export const PROTOCOL_TIERS: ProtocolTier[] = [
+  {
+    id: 'evenementiel',
+    badge: { fr: 'VIP & Corporate', en: 'VIP & Corporate' },
+    title: { fr: 'Protocole Événementiel', en: 'Event Protocol' },
+    subtitle: {
+      fr: 'Une chorégraphie d’accueil irréprochable pour vos sommets, conférences, galas, mariages de prestige et réceptions d’entreprise.',
+      en: 'Seamless guest choreography for summits, conferences, galas, executive receptions, and prestige celebrations.',
+    },
+    points: {
+      fr: [
+        'Accueil personnalisé & gestion fluide des flux VIP',
+        'Hôtesses et hôtes d’image bilingues (FR / EN)',
+        'Placement de table, badges & coordination scénique',
+        'Tenue sur mesure aux couleurs de votre événement',
+      ],
+      en: [
+        'Personalized reception & seamless VIP guest flow',
+        'Bilingual brand hosts & hostesses (FR / EN)',
+        'Seating plans, accreditation & stage coordination',
+        'Tailored attire aligned with your event identity',
+      ],
+    },
+  },
+  {
+    id: 'etat',
+    badge: { fr: 'Institutionnel & Officiel', en: 'Institutional & Official' },
+    title: { fr: 'Protocole d’État', en: 'State Protocol' },
+    subtitle: {
+      fr: 'Rigueur diplomatique, maîtrise des rangs et discrétion absolue pour les cérémonies officielles, institutions publiques et délégations de haut niveau.',
+      en: 'Diplomatic rigor, order of precedence mastery, and absolute discretion for official ceremonies, public institutions, and high-level delegations.',
+    },
+    points: {
+      fr: [
+        'Respect strict de l’ordre de préséance & du cérémonial',
+        'Accueil de délégations, ambassades & personnalités',
+        'Coordination discrète avec sécurité & presse officielle',
+        'Maîtres de cérémonie et officiers de protocole expérimentés',
+      ],
+      en: [
+        'Strict adherence to order of precedence & ceremonial rules',
+        'Reception of delegations, embassies & dignitaries',
+        'Discreet coordination with security & official press',
+        'Seasoned masters of ceremony & protocol officers',
+      ],
+    },
+  },
+]
+
+export const SUPPLY_CATEGORIES = [
+  {
+    title: { fr: 'Bureau & Administration', en: 'Office & Administration' },
+    desc: {
+      fr: 'Papeterie exécutive, mobilier, consommables d’impression et équipements de salle de réunion.',
+      en: 'Executive stationery, furniture, printing consumables, and boardroom equipment.',
+    },
+  },
+  {
+    title: { fr: 'Informatique & Tech', en: 'IT & Technology' },
+    desc: {
+      fr: 'Ordinateurs, imprimantes, réseau, onduleurs et accessoires professionnels sur commande.',
+      en: 'Laptops, printers, networking gear, UPS units, and business peripherals on demand.',
+    },
+  },
+  {
+    title: { fr: 'Industrie, EPI & Logistique', en: 'Industrial, PPE & Logistics' },
+    desc: {
+      fr: 'Équipements de protection individuelle, outillage, kits d’entretien et fournitures de chantier.',
+      en: 'Personal protective equipment, tooling, facility maintenance kits, and site supplies.',
+    },
+  },
+  {
+    title: { fr: 'Hôtellerie & Événements', en: 'Hospitality & Events' },
+    desc: {
+      fr: 'Articles d’accueil, linge, emballages, cadeaux d’entreprise et approvisionnement sur mesure.',
+      en: 'Welcome amenities, linens, packaging, corporate gifts, and bespoke sourcing.',
+    },
   },
 ]
 

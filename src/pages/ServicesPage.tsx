@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { CheckCircle2, Send } from 'lucide-react'
 import { useApp } from '../context/AppContext'
-import { BRAND_ASSETS, SERVICES, whatsappUrl } from '../data/site'
+import { BRAND_ASSETS, PROTOCOL_TIERS, SERVICES, SITE, SUPPLY_CATEGORIES, whatsappUrl } from '../data/site'
 
 export function ServicesPage() {
   const { lang } = useApp()
@@ -40,6 +40,107 @@ export function ServicesPage() {
               ? 'Au-delà de nos produits, le groupe travaille aussi avec les entreprises et les particuliers.'
               : 'Beyond our product range, the group also partners closely with businesses and households.'}
           </p>
+        </div>
+      </section>
+
+      {/* Flagship Division 01 Visual Showcase: Fournitures et autres */}
+      <section className="border-b border-border bg-card">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:items-center lg:py-20">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#669933]">
+              {lang === 'fr' ? 'Pôle 01 — Notre priorité' : 'Division 01 — Flagship'}
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-medium text-primary sm:text-4xl">
+              {lang === 'fr' ? 'Fournitures et autres' : 'General Supplies & Procurement'}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+              {lang === 'fr'
+                ? 'Approvisionnement complet pour entreprises, institutions et particuliers : du bureau à la logistique industrielle, chaque demande est traitée avec réactivité.'
+                : 'Complete procurement for businesses, institutions, and households—from executive offices to industrial logistics, handled with precision.'}
+            </p>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              {SUPPLY_CATEGORIES.map((cat) => (
+                <div key={cat.title.fr} className="rounded-xl border border-border bg-background p-4">
+                  <h3 className="font-display text-base font-medium text-primary">{cat.title[lang]}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{cat.desc[lang]}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="grid gap-4">
+            <img
+              src={SITE.fournituresHeroImage}
+              alt={lang === 'fr' ? 'Approvisionnement & logistique HYSOPE S.A.S' : 'HYSOPE S.A.S supply warehouse'}
+              className="aspect-[16/9] w-full rounded-2xl border border-border object-cover shadow-md"
+            />
+            <img
+              src={SITE.fournituresBureauImage}
+              alt={lang === 'fr' ? 'Fournitures de bureau HYSOPE S.A.S' : 'HYSOPE S.A.S executive office supplies'}
+              className="aspect-[16/9] w-full rounded-2xl border border-border object-cover shadow-sm"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* World-Class Division 02 Showcase: Protocole Événementiel & Protocole d'État */}
+      <section className="hysope-hero-bg text-white">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
+          <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-end">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#6EE60A]">
+                {lang === 'fr' ? 'Pôle 02 — Standards Internationaux' : 'Division 02 — World-Class Standards'}
+              </p>
+              <h2 className="mt-3 font-display text-3xl font-medium sm:text-4xl lg:text-5xl">
+                {lang === 'fr'
+                  ? 'Sous-traitance, Protocole Événementiel & Protocole d’État.'
+                  : 'Workforce, Event Protocol & State Protocol.'}
+              </h2>
+            </div>
+            <img
+              src={SITE.protocoleImage}
+              alt={lang === 'fr' ? 'Salle de sommet et protocole officiel' : 'Executive summit and official protocol hall'}
+              className="aspect-[16/9] w-full rounded-2xl border border-white/15 object-cover shadow-2xl"
+            />
+          </div>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {PROTOCOL_TIERS.map((tier) => (
+              <div
+                key={tier.id}
+                className="flex flex-col justify-between rounded-2xl border border-white/15 bg-white/[0.04] p-6 backdrop-blur-sm sm:p-8"
+              >
+                <div>
+                  <span className="inline-block rounded-full bg-[#6EE60A]/15 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-[#6EE60A]">
+                    {tier.badge[lang]}
+                  </span>
+                  <h3 className="mt-4 font-display text-2xl font-medium text-white sm:text-3xl">
+                    {tier.title[lang]}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[#C3D3DC] sm:text-base">
+                    {tier.subtitle[lang]}
+                  </p>
+                  <ul className="mt-6 space-y-2.5 text-sm text-white/90">
+                    {tier.points[lang].map((pt) => (
+                      <li key={pt} className="flex items-start gap-2.5">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#6EE60A]" />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <a
+                  href={whatsappUrl(
+                    `Bonjour HYSOPE S.A.S, je souhaite un devis pour : ${tier.title.fr}.`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-sun mt-8 w-full sm:w-fit"
+                >
+                  {lang === 'fr' ? 'Réserver ce protocole' : 'Book this protocol'}
+                </a>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -143,6 +244,12 @@ export function ServicesPage() {
                     {s.nom[lang]}
                   </option>
                 ))}
+                <option value="Protocole Événementiel">
+                  {lang === 'fr' ? 'Protocole Événementiel' : 'Event Protocol'}
+                </option>
+                <option value="Protocole d'État">
+                  {lang === 'fr' ? 'Protocole d’État' : 'State Protocol'}
+                </option>
               </select>
             </div>
             <div>

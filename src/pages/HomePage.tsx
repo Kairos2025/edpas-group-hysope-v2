@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight, ShoppingBag, Star } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 import { useReveal } from '../components/Reveal'
-import { BRAND_ASSETS, PARTNERS, PRODUCTS, SERVICES, SITE, TESTIMONIALS, whatsappUrl } from '../data/site'
+import { BRAND_ASSETS, PRODUCTS, PROTOCOL_TIERS, SERVICES, SITE, SUPPLY_CATEGORIES, TESTIMONIALS, whatsappUrl } from '../data/site'
+import { PartnerLogoGrid } from '../components/PartnerLogos'
 
 export function HomePage() {
   const { lang, addToCart } = useApp()
@@ -115,6 +116,124 @@ export function HomePage() {
                 <span aria-hidden="true" className="text-primary">•</span>
               </span>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Flagship Division 01: Fournitures et autres */}
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+        <div className="reveal grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4">
+            <div className="col-span-2 overflow-hidden rounded-2xl border border-border shadow-md">
+              <img
+                src={SITE.fournituresHeroImage}
+                alt={lang === 'fr' ? 'Entrepôt & approvisionnement HYSOPE S.A.S' : 'HYSOPE S.A.S logistics & procurement'}
+                loading="lazy"
+                className="aspect-[16/9] w-full object-cover transition duration-700 hover:scale-[1.03]"
+              />
+            </div>
+            <div className="overflow-hidden rounded-2xl border border-border shadow-sm">
+              <img
+                src={SITE.fournituresBureauImage}
+                alt={lang === 'fr' ? 'Fournitures de bureau & aménagements' : 'Corporate office supplies'}
+                loading="lazy"
+                className="aspect-[4/3] w-full object-cover transition duration-700 hover:scale-[1.03]"
+              />
+            </div>
+            <div className="flex flex-col justify-between rounded-2xl bg-[#0A1A12] p-5 text-white shadow-sm">
+              <img src={BRAND_ASSETS.mark} alt="" className="h-6 w-6 object-contain" />
+              <div>
+                <p className="font-display text-2xl font-semibold text-[#6EE60A] sm:text-3xl">24h</p>
+                <p className="mt-1 text-xs leading-snug text-[#C3D3DC]">
+                  {lang === 'fr' ? 'Devis structuré pour institutions & entreprises' : 'Structured quotes for institutions & enterprises'}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#669933]">
+              {lang === 'fr' ? '01 — Notre cœur de métier' : '01 — Our Flagship Division'}
+            </p>
+            <h2 className="mt-4 font-display text-3xl font-medium leading-tight text-primary sm:text-4xl lg:text-5xl">
+              {lang === 'fr'
+                ? 'Fournitures et autres : la force d’approvisionnement.'
+                : 'General Supplies: procurement built for scale.'}
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
+              {lang === 'fr'
+                ? 'Du matériel de bureau aux équipements professionnels, nous sourçons, sécurisons et livrons chaque commande avec rigueur, traçabilité et ponctualité.'
+                : 'From executive office supplies to industrial equipment, we source, secure, and deliver every order with rigor, traceability, and speed.'}
+            </p>
+            <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {SUPPLY_CATEGORIES.map((cat) => (
+                <div key={cat.title.fr} className="rounded-xl border border-border bg-card p-4">
+                  <h3 className="font-display text-base font-medium text-primary">{cat.title[lang]}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{cat.desc[lang]}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a
+                href={whatsappUrl('Bonjour HYSOPE S.A.S, je souhaite un devis pour Fournitures et autres.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-sun w-full sm:w-auto"
+              >
+                {lang === 'fr' ? 'Demander un devis' : 'Request a quote'}
+              </a>
+              <Link to="/services" className="inline-flex items-center justify-center border-b border-primary pb-1 text-sm font-semibold uppercase tracking-wider text-primary self-center sm:ml-3">
+                {lang === 'fr' ? 'Explorer nos services' : 'Explore services'}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* World-Class Division 02: Sous-traitance & Protocole */}
+      <section className="hysope-hero-bg relative overflow-hidden text-white">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+          <div className="reveal grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-14">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#6EE60A]">
+                {lang === 'fr' ? '02 — Excellence & Prestige' : '02 — Excellence & Prestige'}
+              </p>
+              <h2 className="mt-4 font-display text-3xl font-medium leading-tight sm:text-4xl lg:text-5xl">
+                {lang === 'fr'
+                  ? 'Protocole Événementiel & Protocole d’État.'
+                  : 'Event Protocol & State Protocol.'}
+              </h2>
+              <p className="mt-5 text-base leading-relaxed text-[#C3D3DC] sm:text-lg">
+                {lang === 'fr'
+                  ? 'Au-delà de la main-d’œuvre qualifiée, nos équipes maîtrisent l’art du cérémonial, de la préséance et de l’accueil VIP aux standards internationaux.'
+                  : 'Beyond vetted workforce staffing, our teams master ceremonial discipline, order of precedence, and VIP hospitality to international standards.'}
+              </p>
+              <div className="mt-7 grid gap-4 sm:grid-cols-2">
+                {PROTOCOL_TIERS.map((tier) => (
+                  <div key={tier.id} className="rounded-2xl border border-white/15 bg-white/[0.05] p-5 backdrop-blur-sm">
+                    <span className="inline-block rounded-full bg-[#6EE60A]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#6EE60A]">
+                      {tier.badge[lang]}
+                    </span>
+                    <h3 className="mt-3 font-display text-xl font-medium text-white">{tier.title[lang]}</h3>
+                    <p className="mt-2 text-xs leading-relaxed text-[#C3D3DC]">{tier.subtitle[lang]}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-8">
+                <Link to="/services" className="btn-sun w-full sm:w-auto">
+                  {lang === 'fr' ? 'Découvrir nos protocoles' : 'Discover our protocols'}
+                </Link>
+              </div>
+            </div>
+
+            <div className="overflow-hidden rounded-2xl border border-[#6EE60A]/25 shadow-2xl">
+              <img
+                src={SITE.protocoleImage}
+                alt={lang === 'fr' ? 'Protocole événementiel et officiel HYSOPE S.A.S' : 'HYSOPE S.A.S official & event protocol'}
+                loading="lazy"
+                className="aspect-[16/10] w-full object-cover transition duration-700 hover:scale-[1.03]"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -333,23 +452,8 @@ export function HomePage() {
             <p className="text-center text-xs font-semibold uppercase tracking-[0.3em] text-sun/90">
               {lang === 'fr' ? 'Ils nous ont fait confiance' : 'Trusted by'}
             </p>
-            <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
-              {PARTNERS.map((p) => (
-                <div
-                  key={p.nom}
-                  className="flex flex-col items-center justify-center gap-2 rounded-xl border border-primary-foreground/15 bg-primary-foreground/5 px-4 py-5 text-center"
-                >
-                  <span
-                    className={`grid h-11 w-11 place-items-center rounded-full font-display text-base font-semibold ${p.style}`}
-                  >
-                    {p.sigle}
-                  </span>
-                  <span className="text-sm font-semibold">{p.nom}</span>
-                  <span className="text-[11px] uppercase tracking-wider opacity-65">
-                    {p.sector[lang]}
-                  </span>
-                </div>
-              ))}
+            <div className="mt-8">
+              <PartnerLogoGrid lang={lang} variant="dark" />
             </div>
           </div>
         </div>

@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { ChevronDown, MapPin, MessageCircle, Phone, Star } from 'lucide-react'
 import { useApp } from '../context/AppContext'
-import { BRAND_ASSETS, FAQS, PARTNERS, SITE, TESTIMONIALS, whatsappUrl } from '../data/site'
+import { BRAND_ASSETS, FAQS, SITE, TESTIMONIALS, whatsappUrl } from '../data/site'
+import { PartnerLogoGrid } from '../components/PartnerLogos'
 
 export function ContactPage() {
   const { lang } = useApp()
@@ -114,24 +115,12 @@ export function ContactPage() {
 
       {/* Partners */}
       <section className="bg-secondary/65 border-y border-border mt-10">
-        <div className="mx-auto max-w-6xl px-5 py-16">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <h2 className="font-display text-3xl font-medium text-primary md:text-4xl">
             {lang === 'fr' ? 'Ils nous ont fait confiance' : 'Trusted partners'}
           </h2>
-          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
-            {PARTNERS.map((p) => (
-              <div
-                key={p.nom}
-                className="flex h-28 flex-col items-center justify-center gap-2 rounded-2xl border border-border bg-card px-3 text-center"
-              >
-                <span
-                  className={`grid h-11 w-11 place-items-center rounded-full font-display text-lg font-semibold ${p.style}`}
-                >
-                  {p.sigle}
-                </span>
-                <span className="text-sm font-semibold text-foreground">{p.nom}</span>
-              </div>
-            ))}
+          <div className="mt-10">
+            <PartnerLogoGrid lang={lang} variant="light" />
           </div>
         </div>
       </section>

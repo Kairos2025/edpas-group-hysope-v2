@@ -12,7 +12,7 @@
 - **WhatsApp / Secondary Phone**: +243 994 058 720
 - **Origin**: Made in DRC (République démocratique du Congo)
 - **Languages**: French (FR), English (EN)
-- **Website**: https://edpas-group-hysope-v2.vercel.app
+- **Website**: https://hysopedrc.com
 
 ## Core Divisions (Priority Order)
 
@@ -37,12 +37,12 @@ End-to-end sourcing, procurement, and delivery for institutions, businesses, and
 4. **Pâte d'arachide** — Pâte d'arachide authentique pour tartines et sauces traditionnelles.
 
 ## Key Pages
-- Home: https://edpas-group-hysope-v2.vercel.app/
-- Services (Fournitures, Protocoles, Maintenance): https://edpas-group-hysope-v2.vercel.app/services
-- Products Catalog: https://edpas-group-hysope-v2.vercel.app/produits
-- Tea 700g Detail: https://edpas-group-hysope-v2.vercel.app/produits/the-aux-epices
-- Our Story: https://edpas-group-hysope-v2.vercel.app/histoire
-- Contact & FAQ: https://edpas-group-hysope-v2.vercel.app/contact
+- Home: https://hysopedrc.com/
+- Services (Fournitures, Protocoles, Maintenance): https://hysopedrc.com/services
+- Products Catalog: https://hysopedrc.com/produits
+- Tea 700g Detail: https://hysopedrc.com/produits/the-aux-epices
+- Our Story: https://hysopedrc.com/histoire
+- Contact & FAQ: https://hysopedrc.com/contact
 
 ## Trusted Clients & Partners
 - Kamur Corporation

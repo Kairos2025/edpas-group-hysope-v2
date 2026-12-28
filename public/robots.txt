@@ -17,5 +17,5 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://edpas-group-hysope-v2.vercel.app/sitemap.xml
-# AI summary: https://edpas-group-hysope-v2.vercel.app/llms.txt
+Sitemap: https://hysopedrc.com/sitemap.xml
+# AI summary: https://hysopedrc.com/llms.txt

@@ -202,16 +202,16 @@ export const PRODUCTS: Product[] = [
     slug: 'the-aux-epices',
     category: 'infusions',
     theme: 'the',
-    badge: { fr: 'Made in DRC · 700g', en: 'Made in DRC · 700g' },
-    weight: '700g',
+    badge: { fr: 'Made in DRC · 150g', en: 'Made in DRC · 150g' },
+    weight: '150g',
     origin: 'Made in DRC',
     nom: {
       fr: 'Thé aux épices',
       en: 'Spiced Herbal Tea',
     },
     accroche: {
-      fr: 'Clou de girofle, poivre noir et gingembre — 700g.',
-      en: 'Clove, black pepper, and ginger — 700g.',
+      fr: 'Clou de girofle, poivre noir et gingembre — 150g.',
+      en: 'Clove, black pepper, and ginger — 150g.',
     },
     description: {
       fr: 'Le thé HYSOPE est une spécialité raffinée d’épices naturelles, issue d’une tradition ancienne. Produit par HYSOPE EDYPAS group à Kinshasa, République démocratique du Congo.',
@@ -219,12 +219,12 @@ export const PRODUCTS: Product[] = [
     },
     highlights: {
       fr: [
-        '700g à base de clou de girofle, poivre noir & gingembre',
+        '150g à base de clou de girofle, poivre noir & gingembre',
         'Spécialité d’épices naturelles issue d’une tradition ancienne',
         'Made in DRC — Produit par HYSOPE EDYPAS group',
       ],
       en: [
-        '700g crafted with clove, black pepper & ginger',
+        '150g crafted with clove, black pepper & ginger',
         'Natural spice specialty rooted in ancient tradition',
         'Made in DRC — Produced by HYSOPE EDYPAS group',
       ],
@@ -237,7 +237,7 @@ export const PRODUCTS: Product[] = [
       fr: 'Consommer en quantité modérée : ce mélange est sans danger, mais un excès peut causer des brûlures d’estomac ou des troubles gastriques.',
       en: 'Consume in moderation: this blend is safe, though excessive intake may cause heartburn or gastric discomfort.',
     },
-    formats: ['700g (Boîte)', 'Pack découverte', 'Carton / Coffret'],
+    formats: ['150g (Boîte)', 'Pack découverte', 'Carton / Coffret'],
     uses: {
       fr: ['Tisane chaude (Infusion Revigorante)', 'Cadeau pour vos proches', 'Accueil client & hôtellerie'],
       en: ['Hot herbal tea (Invigorating Infusion)', 'Thoughtful gift box', 'Client welcome & hospitality'],

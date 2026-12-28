@@ -31,7 +31,7 @@ End-to-end sourcing, procurement, and delivery for institutions, businesses, and
 - **Main-d'œuvre dédiée**: Vetted, supervised operational staffing (short-term or contract).
 
 ### 3. Agroalimentaire (Food & Beverages — Made in DRC)
-1. **Thé aux épices (700g)** — Clou de girofle, poivre noir et gingembre. Spécialité raffinée d'épices naturelles issue d'une tradition ancienne. Préparation : idéal sous forme de tisane (Infusion Revigorante). Note : consommer en quantité modérée (un excès peut causer des brûlures d'estomac ou des troubles gastriques). Made in DRC — Produit par HYSOPE EDYPAS group.
+1. **Thé aux épices (150g)** — Clou de girofle, poivre noir et gingembre. Spécialité raffinée d'épices naturelles issue d'une tradition ancienne. Préparation : idéal sous forme de tisane (Infusion Revigorante). Note : consommer en quantité modérée (un excès peut causer des brûlures d'estomac ou des troubles gastriques). Made in DRC — Produit par HYSOPE EDYPAS group.
 2. **Jus gingembre-citron au miel** — Boisson naturelle énergisante au gingembre, citron et miel.
 3. **Jus multifruits** — Mélange fruité pour familles, réceptions et hôtellerie.
 4. **Pâte d'arachide** — Pâte d'arachide authentique pour tartines et sauces traditionnelles.
@@ -40,7 +40,7 @@ End-to-end sourcing, procurement, and delivery for institutions, businesses, and
 - Home: https://hysopedrc.com/
 - Services (Fournitures, Protocoles, Maintenance): https://hysopedrc.com/services
 - Products Catalog: https://hysopedrc.com/produits
-- Tea 700g Detail: https://hysopedrc.com/produits/the-aux-epices
+- Tea 150g Detail: https://hysopedrc.com/produits/the-aux-epices
 - Our Story: https://hysopedrc.com/histoire
 - Contact & FAQ: https://hysopedrc.com/contact
 

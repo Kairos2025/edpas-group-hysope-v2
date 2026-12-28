@@ -58,11 +58,21 @@ export function ServicesPage() {
                 ? 'Approvisionnement complet pour entreprises, institutions et particuliers : du bureau à la logistique industrielle, chaque demande est traitée avec réactivité.'
                 : 'Complete procurement for businesses, institutions, and households—from executive offices to industrial logistics, handled with precision.'}
             </p>
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
               {SUPPLY_CATEGORIES.map((cat) => (
-                <div key={cat.title.fr} className="rounded-xl border border-border bg-background p-4">
-                  <h3 className="font-display text-base font-medium text-primary">{cat.title[lang]}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{cat.desc[lang]}</p>
+                <div key={cat.title.fr} className="group overflow-hidden rounded-xl border border-border bg-background transition hover:border-[#669933]/50 hover:shadow-sm">
+                  <div className="overflow-hidden">
+                    <img
+                      src={cat.image}
+                      alt={cat.title[lang]}
+                      loading="lazy"
+                      className="aspect-[16/9] w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <h3 className="font-display text-base font-medium text-primary">{cat.title[lang]}</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{cat.desc[lang]}</p>
+                  </div>
                 </div>
               ))}
             </div>
@@ -107,39 +117,51 @@ export function ServicesPage() {
             {PROTOCOL_TIERS.map((tier, idx) => (
               <div
                 key={tier.id}
-                className={`flex flex-col justify-between rounded-2xl border border-white/15 bg-white/[0.04] p-6 backdrop-blur-sm sm:p-7 ${
+                className={`group flex flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-white/[0.04] backdrop-blur-sm ${
                   idx === 2 ? 'md:col-span-2 lg:col-span-1' : ''
                 }`}
               >
                 <div>
-                  <span className="inline-block rounded-full bg-[#6EE60A]/15 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-[#6EE60A]">
-                    {tier.badge[lang]}
-                  </span>
-                  <h3 className="mt-4 font-display text-2xl font-medium text-white sm:text-3xl">
-                    {tier.title[lang]}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#C3D3DC] sm:text-base">
-                    {tier.subtitle[lang]}
-                  </p>
-                  <ul className="mt-6 space-y-2.5 text-sm text-white/90">
-                    {tier.points[lang].map((pt) => (
-                      <li key={pt} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#6EE60A]" />
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="relative overflow-hidden">
+                    <img
+                      src={tier.image}
+                      alt={tier.title[lang]}
+                      loading="lazy"
+                      className="aspect-[16/9] w-full object-cover transition duration-700 group-hover:scale-105"
+                    />
+                    <span className="absolute left-4 top-4 rounded-full bg-[#0A1A12]/85 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#6EE60A] backdrop-blur-sm">
+                      {tier.badge[lang]}
+                    </span>
+                  </div>
+                  <div className="p-6 sm:p-7">
+                    <h3 className="font-display text-2xl font-medium text-white sm:text-3xl">
+                      {tier.title[lang]}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-[#C3D3DC] sm:text-base">
+                      {tier.subtitle[lang]}
+                    </p>
+                    <ul className="mt-6 space-y-2.5 text-sm text-white/90">
+                      {tier.points[lang].map((pt) => (
+                        <li key={pt} className="flex items-start gap-2.5">
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#6EE60A]" />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-                <a
-                  href={whatsappUrl(
-                    `Bonjour HYSOPE S.A.S, je souhaite un devis pour : ${tier.title.fr}.`
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-sun mt-8 w-full sm:w-fit"
-                >
-                  {lang === 'fr' ? 'Demander ce service' : 'Request this service'}
-                </a>
+                <div className="px-6 pb-6 sm:px-7 sm:pb-7">
+                  <a
+                    href={whatsappUrl(
+                      `Bonjour HYSOPE S.A.S, je souhaite un devis pour : ${tier.title.fr}.`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-sun w-full sm:w-fit"
+                  >
+                    {lang === 'fr' ? 'Demander ce service' : 'Request this service'}
+                  </a>
+                </div>
               </div>
             ))}
           </div>

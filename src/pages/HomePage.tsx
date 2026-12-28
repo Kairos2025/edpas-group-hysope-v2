@@ -167,9 +167,19 @@ export function HomePage() {
             </p>
             <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {SUPPLY_CATEGORIES.map((cat) => (
-                <div key={cat.title.fr} className="rounded-xl border border-border bg-card p-4">
-                  <h3 className="font-display text-base font-medium text-primary">{cat.title[lang]}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{cat.desc[lang]}</p>
+                <div key={cat.title.fr} className="group overflow-hidden rounded-xl border border-border bg-card transition hover:border-[#669933]/50 hover:shadow-sm">
+                  <div className="overflow-hidden">
+                    <img
+                      src={cat.image}
+                      alt={cat.title[lang]}
+                      loading="lazy"
+                      className="aspect-[16/9] w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="p-3.5">
+                    <h3 className="font-display text-base font-medium text-primary">{cat.title[lang]}</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{cat.desc[lang]}</p>
+                  </div>
                 </div>
               ))}
             </div>
@@ -190,11 +200,11 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* World-Class Division 02: Sous-traitance & Protocole */}
+      {/* World-Class Division 02: Sous-traitance, Protocole & Maintenance */}
       <section className="hysope-hero-bg relative overflow-hidden text-white">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-          <div className="reveal grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-14">
-            <div>
+          <div className="reveal flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#6EE60A]">
                 {lang === 'fr' ? '02 — Excellence & Prestige' : '02 — Excellence & Prestige'}
               </p>
@@ -203,42 +213,49 @@ export function HomePage() {
                   ? 'Protocole Événementiel, Protocole d’État & Maintenance.'
                   : 'Event Protocol, State Protocol & Maintenance.'}
               </h2>
-              <p className="mt-5 text-base leading-relaxed text-[#C3D3DC] sm:text-lg">
+              <p className="mt-4 text-base leading-relaxed text-[#C3D3DC] sm:text-lg">
                 {lang === 'fr'
                   ? 'Au-delà de la main-d’œuvre qualifiée, nos équipes assurent le cérémonial VIP, le protocole officiel et la maintenance technique fiable de vos installations.'
                   : 'Beyond vetted workforce staffing, our teams deliver VIP ceremonies, official state protocol, and reliable technical maintenance for your facilities.'}
               </p>
-              <div className="mt-7 grid gap-3.5 sm:grid-cols-2">
-                {PROTOCOL_TIERS.map((tier, idx) => (
-                  <div
-                    key={tier.id}
-                    className={`rounded-2xl border border-white/15 bg-white/[0.05] p-5 backdrop-blur-sm ${
-                      idx === 2 ? 'sm:col-span-2' : ''
-                    }`}
-                  >
-                    <span className="inline-block rounded-full bg-[#6EE60A]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#6EE60A]">
-                      {tier.badge[lang]}
-                    </span>
-                    <h3 className="mt-3 font-display text-xl font-medium text-white">{tier.title[lang]}</h3>
-                    <p className="mt-2 text-xs leading-relaxed text-[#C3D3DC]">{tier.subtitle[lang]}</p>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-8">
-                <Link to="/services" className="btn-sun w-full sm:w-auto">
-                  {lang === 'fr' ? 'Découvrir ce pôle' : 'Explore this division'}
-                </Link>
-              </div>
             </div>
+            <Link to="/services" className="btn-sun w-full shrink-0 sm:w-auto">
+              {lang === 'fr' ? 'Découvrir ce pôle' : 'Explore this division'}
+            </Link>
+          </div>
 
-            <div className="overflow-hidden rounded-2xl border border-[#6EE60A]/25 shadow-2xl">
-              <img
-                src={SITE.protocoleImage}
-                alt={lang === 'fr' ? 'Protocole événementiel et officiel HYSOPE S.A.S' : 'HYSOPE S.A.S official & event protocol'}
-                loading="lazy"
-                className="aspect-[16/10] w-full object-cover transition duration-700 hover:scale-[1.03]"
-              />
-            </div>
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {PROTOCOL_TIERS.map((tier, idx) => (
+              <article
+                key={tier.id}
+                className={`reveal group flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-white/[0.04] backdrop-blur-sm transition hover:border-[#6EE60A]/45 ${
+                  idx === 2 ? 'md:col-span-2 lg:col-span-1' : ''
+                }`}
+              >
+                <div className="relative overflow-hidden">
+                  <img
+                    src={tier.image}
+                    alt={tier.title[lang]}
+                    loading="lazy"
+                    className="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-105"
+                  />
+                  <span className="absolute left-3.5 top-3.5 rounded-full bg-[#0A1A12]/85 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#6EE60A] backdrop-blur-sm">
+                    {tier.badge[lang]}
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <h3 className="font-display text-2xl font-medium text-white">{tier.title[lang]}</h3>
+                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#C3D3DC]">{tier.subtitle[lang]}</p>
+                  <Link
+                    to="/services"
+                    className="mt-5 inline-flex w-fit items-center gap-1.5 border-b border-[#6EE60A]/60 pb-0.5 text-xs font-semibold uppercase tracking-wider text-[#6EE60A] transition hover:text-white hover:border-white"
+                  >
+                    {lang === 'fr' ? 'En savoir plus' : 'Learn more'}
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>

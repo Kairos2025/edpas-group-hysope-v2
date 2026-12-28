@@ -292,6 +292,7 @@ export const SERVICES: ServiceItem[] = [
 
 export interface ProtocolTier {
   id: string
+  image: string
   badge: Record<Lang, string>
   title: Record<Lang, string>
   subtitle: Record<Lang, string>
@@ -301,6 +302,7 @@ export interface ProtocolTier {
 export const PROTOCOL_TIERS: ProtocolTier[] = [
   {
     id: 'evenementiel',
+    image: '/images/protocole-etat.jpg',
     badge: { fr: 'VIP & Corporate', en: 'VIP & Corporate' },
     title: { fr: 'Protocole Événementiel', en: 'Event Protocol' },
     subtitle: {
@@ -324,6 +326,7 @@ export const PROTOCOL_TIERS: ProtocolTier[] = [
   },
   {
     id: 'etat',
+    image: '/images/protocole-vip.jpg',
     badge: { fr: 'Institutionnel & Officiel', en: 'Institutional & Official' },
     title: { fr: 'Protocole d’État', en: 'State Protocol' },
     subtitle: {
@@ -347,6 +350,7 @@ export const PROTOCOL_TIERS: ProtocolTier[] = [
   },
   {
     id: 'maintenance',
+    image: '/images/fournitures-epi.jpg',
     badge: { fr: 'Technique & Locaux', en: 'Technical & Facilities' },
     title: { fr: 'Maintenance', en: 'Maintenance' },
     subtitle: {
@@ -372,6 +376,7 @@ export const PROTOCOL_TIERS: ProtocolTier[] = [
 
 export const SUPPLY_CATEGORIES = [
   {
+    image: '/images/fournitures-bureau.jpg',
     title: { fr: 'Bureau & Administration', en: 'Office & Administration' },
     desc: {
       fr: 'Papeterie exécutive, mobilier, consommables d’impression et équipements de salle de réunion.',
@@ -379,6 +384,7 @@ export const SUPPLY_CATEGORIES = [
     },
   },
   {
+    image: '/images/fournitures-it.jpg',
     title: { fr: 'Informatique & Tech', en: 'IT & Technology' },
     desc: {
       fr: 'Ordinateurs, imprimantes, réseau, onduleurs et accessoires professionnels sur commande.',
@@ -386,6 +392,7 @@ export const SUPPLY_CATEGORIES = [
     },
   },
   {
+    image: '/images/fournitures-hero.jpg',
     title: { fr: 'Industrie, EPI & Logistique', en: 'Industrial, PPE & Logistics' },
     desc: {
       fr: 'Équipements de protection individuelle, outillage, kits d’entretien et fournitures de chantier.',
@@ -393,6 +400,7 @@ export const SUPPLY_CATEGORIES = [
     },
   },
   {
+    image: '/images/protocole-etat.jpg',
     title: { fr: 'Hôtellerie & Événements', en: 'Hospitality & Events' },
     desc: {
       fr: 'Articles d’accueil, linge, emballages, cadeaux d’entreprise et approvisionnement sur mesure.',

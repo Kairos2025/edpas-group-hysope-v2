@@ -12,22 +12,22 @@ export function HomePage() {
   const marqueeItems =
     lang === 'fr'
       ? [
-          'Groupe HYSOPE — Kinshasa',
-          'Jus gingembre-citron au miel',
-          'Jus multifruits',
-          'Pâte d’arachide',
-          'Thé aux épices',
-          'Sous-traitance & fournitures',
-          'Commande directe WhatsApp',
+          'Fournitures & Approvisionnement',
+          'Sous-traitance & Protocole d’État',
+          'Protocole Événementiel',
+          'Maintenance Technique',
+          'Agroalimentaire naturel',
+          'HYSOPE S.A.S — Kinshasa',
+          'Devis rapide sous 24h',
         ]
       : [
-          'HYSOPE Group — Kinshasa',
-          'Ginger-Lemon & Honey Juice',
-          'Multifruit Juice',
-          'Peanut Butter Paste',
-          'Spiced Herbal Tea',
-          'Workforce & General Supplies',
-          'Direct WhatsApp Ordering',
+          'General Supplies & Procurement',
+          'Workforce & State Protocol',
+          'Event Protocol',
+          'Technical Maintenance',
+          'Natural Food & Beverages',
+          'HYSOPE S.A.S — Kinshasa',
+          'Fast 24h Quotes',
         ]
 
   return (
@@ -52,23 +52,23 @@ export function HomePage() {
               style={{ animationDelay: '0.16s' }}
             >
               {lang === 'fr'
-                ? 'À Kinshasa, HYSOPE S.A.S intervient dans l’agroalimentaire, la sous-traitance de main-d’œuvre et la fourniture de biens, pour les entreprises comme pour les particuliers.'
-                : 'In Kinshasa, HYSOPE S.A.S operates in food & beverages, workforce outsourcing, and general supplies—serving both businesses and households.'}
+                ? 'À Kinshasa, HYSOPE S.A.S est votre partenaire de référence en fourniture de biens, sous-traitance (protocoles événementiel & d’État, maintenance) et agroalimentaire.'
+                : 'In Kinshasa, HYSOPE S.A.S is your trusted partner for general supplies & procurement, workforce solutions (event & state protocol, maintenance), and food & beverages.'}
             </p>
             <div
               className="rise mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap"
               style={{ animationDelay: '0.24s' }}
             >
               <a
-                href={whatsappUrl()}
+                href={whatsappUrl('Bonjour HYSOPE S.A.S, je souhaite un devis pour Fournitures et autres.')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-sun w-full sm:w-auto"
               >
-                {lang === 'fr' ? 'Passer votre commande' : 'Order on WhatsApp'}
+                {lang === 'fr' ? 'Demander un devis' : 'Request a quote'}
               </a>
-              <Link to="/produits" className="btn-ghost w-full sm:w-auto">
-                {lang === 'fr' ? 'Découvrir la gamme' : 'Explore products'}
+              <Link to="/services" className="btn-ghost w-full sm:w-auto">
+                {lang === 'fr' ? 'Nos services' : 'Our services'}
               </Link>
             </div>
           </div>
@@ -76,8 +76,8 @@ export function HomePage() {
           <div className="rise relative" style={{ animationDelay: '0.2s' }}>
             <div className="overflow-hidden rounded-2xl border border-[#6EE60A]/25 bg-[#0A1A12]/60 shadow-2xl">
               <img
-                src={SITE.heroImage}
-                alt={lang === 'fr' ? 'La gamme HYSOPE S.A.S' : 'The HYSOPE S.A.S product range'}
+                src={SITE.fournituresHeroImage}
+                alt={lang === 'fr' ? 'Fournitures et approvisionnement HYSOPE S.A.S' : 'HYSOPE S.A.S general supplies & procurement'}
                 className="aspect-[4/3] w-full object-cover"
               />
             </div>
@@ -126,16 +126,16 @@ export function HomePage() {
           <div className="grid grid-cols-2 gap-3 sm:gap-4">
             <div className="col-span-2 overflow-hidden rounded-2xl border border-border shadow-md">
               <img
-                src={SITE.fournituresHeroImage}
-                alt={lang === 'fr' ? 'Entrepôt & approvisionnement HYSOPE S.A.S' : 'HYSOPE S.A.S logistics & procurement'}
+                src={SITE.fournituresBureauImage}
+                alt={lang === 'fr' ? 'Fournitures de bureau & aménagements' : 'Corporate office supplies'}
                 loading="lazy"
                 className="aspect-[16/9] w-full object-cover transition duration-700 hover:scale-[1.03]"
               />
             </div>
             <div className="overflow-hidden rounded-2xl border border-border shadow-sm">
               <img
-                src={SITE.fournituresBureauImage}
-                alt={lang === 'fr' ? 'Fournitures de bureau & aménagements' : 'Corporate office supplies'}
+                src={SITE.fournituresHeroImage}
+                alt={lang === 'fr' ? 'Entrepôt & approvisionnement HYSOPE S.A.S' : 'HYSOPE S.A.S logistics & procurement'}
                 loading="lazy"
                 className="aspect-[4/3] w-full object-cover transition duration-700 hover:scale-[1.03]"
               />

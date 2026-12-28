@@ -197,8 +197,8 @@ export function HomePage() {
             </p>
             <h2 className="mt-3 font-display text-4xl font-medium leading-tight text-primary md:text-5xl">
               {lang === 'fr'
-                ? 'Quatre produits, une même exigence.'
-                : 'Four products, one standard of quality.'}
+                ? 'Cinq produits, une même exigence.'
+                : 'Five products, one standard of quality.'}
             </h2>
           </div>
           <Link
@@ -209,7 +209,7 @@ export function HomePage() {
           </Link>
         </div>
 
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-6 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:grid-cols-3 sm:gap-5 lg:grid-cols-5">
           {PRODUCTS.map((product) => (
             <article
               key={product.slug}

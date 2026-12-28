@@ -31,8 +31,8 @@ export function ProductsPage() {
           </p>
           <h1 className="mt-4 font-display text-4xl font-medium leading-tight text-primary md:text-5xl">
             {lang === 'fr'
-              ? 'Quatre produits, une même exigence.'
-              : 'Four products, one standard of quality.'}
+              ? 'Cinq produits, une même exigence.'
+              : 'Five products, one standard of quality.'}
           </h1>
         </div>
         <p className="text-lg text-muted-foreground md:max-w-sm md:justify-self-end">

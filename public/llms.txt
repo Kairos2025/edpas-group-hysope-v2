@@ -35,12 +35,14 @@ End-to-end sourcing, procurement, and delivery for institutions, businesses, and
 2. **Jus gingembre-citron au miel** — Boisson naturelle énergisante au gingembre, citron et miel.
 3. **Jus multifruits** — Mélange fruité pour familles, réceptions et hôtellerie.
 4. **Pâte d'arachide** — Pâte d'arachide authentique pour tartines et sauces traditionnelles.
+5. **Canel au bissap** — Infusion 100% naturelle (cannelle, bissap, clou de girofle, gingembre frais, poivre noir). Infuser au moins 4 min. Made in DRC.
 
 ## Key Pages
 - Home: https://hysopedrc.com/
 - Services (Fournitures, Protocoles, Maintenance): https://hysopedrc.com/services
 - Products Catalog: https://hysopedrc.com/produits
 - Tea 150g Detail: https://hysopedrc.com/produits/the-aux-epices
+- Canel au bissap Detail: https://hysopedrc.com/produits/canel-au-bissap
 - Our Story: https://hysopedrc.com/histoire
 - Contact & FAQ: https://hysopedrc.com/contact
 

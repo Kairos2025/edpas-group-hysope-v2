@@ -244,6 +244,47 @@ export const PRODUCTS: Product[] = [
     },
     images: ['/images/the-2.webp', '/images/the-1.webp', '/images/the-boite.webp'],
   },
+  {
+    slug: 'canel-au-bissap',
+    category: 'infusions',
+    theme: 'fruits',
+    badge: { fr: 'Nouveau · 100% Naturel', en: 'New · 100% Natural' },
+    origin: 'Made in DRC',
+    nom: {
+      fr: 'Canel au bissap',
+      en: 'Cinnamon & Bissap Tea',
+    },
+    accroche: {
+      fr: 'Cannelle, bissap, clou de girofle, gingembre frais et poivre noir.',
+      en: 'Cinnamon, hibiscus (bissap), clove, fresh ginger, and black pepper.',
+    },
+    description: {
+      fr: 'Une infusion 100% naturelle signée HYSOPE qui réunit la chaleur de la cannelle, la richesse du bissap, le clou de girofle, le gingembre frais et le poivre noir. Idéale sous forme de tisane revigorante.',
+      en: 'A 100% natural HYSOPE infusion blending warm cinnamon, rich hibiscus (bissap), clove, fresh ginger, and black pepper—crafted as an invigorating daily herbal tea.',
+    },
+    highlights: {
+      fr: [
+        'Ingrédients : cannelle, bissap, clou de girofle, gingembre frais, poivre noir',
+        '100% naturel — infusion revigorante',
+        'Made in DRC — N°21, Avenue de la Paix, Ngaliema, Kinshasa',
+      ],
+      en: [
+        'Ingredients: cinnamon, bissap (hibiscus), clove, fresh ginger, black pepper',
+        '100% natural — invigorating herbal infusion',
+        'Made in DRC — N°21, Avenue de la Paix, Ngaliema, Kinshasa',
+      ],
+    },
+    preparation: {
+      fr: 'Mettre un sachet par personne, verser de l’eau bouillante et laisser infuser au moins 4 min. Ajoutez du citron (optionnel) et une cuillère de miel selon votre goût. Buvez chaud.',
+      en: 'Place one sachet per person, pour boiling water, and steep for at least 4 minutes. Add lemon (optional) and a spoonful of honey to taste. Serve hot.',
+    },
+    formats: ['Boîte individuelle', 'Pack découverte', 'Carton / Coffret'],
+    uses: {
+      fr: ['Tisane chaude (au moins 4 min)', 'Avec citron & miel', 'Accueil VIP & cadeaux'],
+      en: ['Hot herbal tea (4+ min steep)', 'With lemon & honey', 'VIP hospitality & gifting'],
+    },
+    images: ['/images/canel-bissap.webp'],
+  },
 ]
 
 export const SERVICES: ServiceItem[] = [

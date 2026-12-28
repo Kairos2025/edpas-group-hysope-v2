@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react'
 import { useApp } from '../context/AppContext'
-import { BRAND_ASSETS, SITE } from '../data/site'
+import { SITE, whatsappUrl } from '../data/site'
 
 interface Slide {
   id: string
@@ -89,128 +89,135 @@ export function HeroShowcase() {
 
   return (
     <>
-      <div
-        className="rise relative"
-        style={{ animationDelay: '0.18s' }}
+      <section
+        className="group relative flex min-h-[calc(100svh-60px)] w-full flex-col justify-end overflow-hidden bg-[#0A1A12] text-white sm:min-h-[calc(100svh-72px)]"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
-        {/* Main enlarged interactive showcase frame */}
-        <div className="group relative overflow-hidden rounded-3xl border border-[#6EE60A]/30 bg-[#0A1A12] shadow-[0_24px_70px_-20px_rgba(0,0,0,0.65)]">
-          <div className="relative aspect-[4/3] w-full sm:aspect-[16/11] lg:aspect-[5/4] xl:aspect-[16/11]">
-            {SLIDES.map((slide, idx) => (
-              <img
-                key={slide.id}
-                src={slide.image}
-                alt={slide.title[lang]}
-                className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out ${
-                  idx === active
-                    ? 'scale-100 opacity-100 group-hover:scale-[1.04]'
-                    : 'pointer-events-none scale-105 opacity-0'
-                }`}
-              />
-            ))}
+        {/* Full-bleed edge-to-edge background carousel */}
+        <div className="absolute inset-0">
+          {SLIDES.map((slide, idx) => (
+            <img
+              key={slide.id}
+              src={slide.image}
+              alt={slide.title[lang]}
+              className={`absolute inset-0 h-full w-full object-cover transition-all duration-1000 ease-out ${
+                idx === active ? 'scale-100 opacity-100' : 'pointer-events-none scale-105 opacity-0'
+              }`}
+            />
+          ))}
+          {/* Refined dark botanical gradient scrim for crisp legibility */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0A1A12] via-[#0A1A12]/55 to-[#0A1A12]/25" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0A1A12]/80 via-[#0A1A12]/30 to-transparent" />
+        </div>
 
-            {/* Soft dark gradient scrim for crisp legibility */}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A1A12]/90 via-[#0A1A12]/20 to-transparent" />
+        {/* Top-right subtle controls: slide counter + fullscreen lightbox */}
+        <div className="absolute inset-x-4 top-4 z-20 mx-auto flex max-w-7xl items-center justify-end gap-2 sm:inset-x-6 sm:top-6">
+          <span className="rounded-full border border-white/20 bg-[#0A1A12]/60 px-3 py-1.5 text-[11px] font-semibold tracking-wider text-[#6EE60A] backdrop-blur-md">
+            {String(active + 1).padStart(2, '0')} / {String(SLIDES.length).padStart(2, '0')}
+          </span>
+          <button
+            type="button"
+            onClick={() => setLightboxOpen(true)}
+            aria-label={lang === 'fr' ? 'Agrandir l’image' : 'Expand image'}
+            className="grid h-9 w-9 place-items-center rounded-full border border-white/20 bg-[#0A1A12]/60 text-white backdrop-blur-md transition hover:border-[#6EE60A] hover:text-[#6EE60A] cursor-pointer"
+          >
+            <Maximize2 className="h-4 w-4" />
+          </button>
+        </div>
 
-            {/* Top controls: counter + zoom button */}
-            <div className="absolute inset-x-4 top-4 flex items-center justify-between">
-              <span className="rounded-full border border-white/20 bg-[#0A1A12]/70 px-3 py-1 text-[11px] font-semibold tracking-wider text-[#6EE60A] backdrop-blur-md">
-                {String(active + 1).padStart(2, '0')} / {String(SLIDES.length).padStart(2, '0')}
-              </span>
-              <button
-                type="button"
-                onClick={() => setLightboxOpen(true)}
-                aria-label={lang === 'fr' ? 'Agrandir l’image' : 'Expand image'}
-                className="grid h-9 w-9 place-items-center rounded-full border border-white/20 bg-[#0A1A12]/70 text-white backdrop-blur-md transition hover:border-[#6EE60A] hover:text-[#6EE60A] cursor-pointer"
+        {/* Prev / Next arrows on edges */}
+        <button
+          type="button"
+          onClick={prev}
+          aria-label="Previous"
+          className="absolute left-3 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-[#0A1A12]/55 text-white backdrop-blur-md transition hover:border-[#6EE60A] hover:text-[#6EE60A] active:scale-95 sm:left-5 sm:opacity-0 sm:group-hover:opacity-100 cursor-pointer"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+        <button
+          type="button"
+          onClick={next}
+          aria-label="Next"
+          className="absolute right-3 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-[#0A1A12]/55 text-white backdrop-blur-md transition hover:border-[#6EE60A] hover:text-[#6EE60A] active:scale-95 sm:right-5 sm:opacity-0 sm:group-hover:opacity-100 cursor-pointer"
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
+
+        {/* Foreground hero content anchored cleanly above the bottom edge */}
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-10 pt-28 sm:px-6 sm:pb-14">
+          <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+            <div className="max-w-3xl">
+              <h1
+                className="rise font-display text-[2.35rem] font-medium leading-[1.04] tracking-tight sm:text-5xl lg:text-6xl xl:text-[4.5rem]"
+                style={{ animationDelay: '0.06s' }}
               >
-                <Maximize2 className="h-4 w-4" />
-              </button>
+                {lang === 'fr'
+                  ? 'Un groupe, plusieurs activités. À vos côtés au quotidien.'
+                  : 'One group, multiple activities. By your side every day.'}
+              </h1>
+              <p
+                className="rise mt-5 max-w-xl text-base leading-relaxed text-[#E2ECEF] sm:text-lg"
+                style={{ animationDelay: '0.14s' }}
+              >
+                {lang === 'fr'
+                  ? 'À Kinshasa, HYSOPE S.A.S est votre partenaire de référence en fourniture de biens, sous-traitance (protocoles événementiel & d’État, maintenance) et agroalimentaire.'
+                  : 'In Kinshasa, HYSOPE S.A.S is your trusted partner for general supplies & procurement, workforce solutions (event & state protocol, maintenance), and food & beverages.'}
+              </p>
+              <div
+                className="rise mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
+                style={{ animationDelay: '0.22s' }}
+              >
+                <a
+                  href={whatsappUrl('Bonjour HYSOPE S.A.S, je souhaite un devis pour Fournitures et autres.')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-sun w-full sm:w-auto"
+                >
+                  {lang === 'fr' ? 'Demander un devis' : 'Request a quote'}
+                </a>
+                <Link to="/services" className="btn-ghost w-full bg-[#0A1A12]/40 backdrop-blur-sm sm:w-auto">
+                  {lang === 'fr' ? 'Nos services' : 'Our services'}
+                </Link>
+              </div>
             </div>
 
-            {/* Prev / Next arrows */}
-            <button
-              type="button"
-              onClick={prev}
-              aria-label="Previous"
-              className="absolute left-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-[#0A1A12]/65 text-white backdrop-blur-md transition hover:border-[#6EE60A] hover:text-[#6EE60A] active:scale-95 sm:opacity-0 sm:group-hover:opacity-100 cursor-pointer"
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </button>
-            <button
-              type="button"
-              onClick={next}
-              aria-label="Next"
-              className="absolute right-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-[#0A1A12]/65 text-white backdrop-blur-md transition hover:border-[#6EE60A] hover:text-[#6EE60A] active:scale-95 sm:opacity-0 sm:group-hover:opacity-100 cursor-pointer"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </button>
-
-            {/* Bottom caption & link */}
-            <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3 sm:inset-x-5 sm:bottom-5">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#6EE60A]">
-                  {current.tag[lang]}
-                </p>
-                <p className="mt-1 font-display text-lg font-medium leading-tight text-white sm:text-2xl">
-                  {current.title[lang]}
-                </p>
-              </div>
+            {/* Active slide card + clickable pill controls */}
+            <div className="rise flex flex-col gap-3 lg:items-end" style={{ animationDelay: '0.24s' }}>
               <Link
                 to={current.to}
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#6EE60A] text-[#0A1A12] shadow-lg transition hover:scale-105"
-                aria-label={current.title[lang]}
+                className="flex w-full max-w-sm items-center justify-between gap-4 rounded-2xl border border-white/20 bg-[#0A1A12]/70 p-4 backdrop-blur-md transition hover:border-[#6EE60A]/70"
               >
-                <ArrowUpRight className="h-5 w-5" />
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#6EE60A]">
+                    {current.tag[lang]}
+                  </p>
+                  <p className="mt-1 font-display text-lg font-medium text-white">
+                    {current.title[lang]}
+                  </p>
+                </div>
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#6EE60A] text-[#0A1A12]">
+                  <ArrowUpRight className="h-5 w-5" />
+                </span>
               </Link>
+
+              <div className="flex items-center gap-1.5 px-1">
+                {SLIDES.map((s, idx) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setActive(idx)}
+                    aria-label={s.title[lang]}
+                    className={`h-2 rounded-full transition-all cursor-pointer ${
+                      idx === active ? 'w-8 bg-[#6EE60A]' : 'w-2 bg-white/40 hover:bg-white/75'
+                    }`}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>
-
-        {/* Interactive slide indicator + compact brand stats strip */}
-        <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-white/15 bg-[#0A1A12]/80 px-4 py-3.5 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center justify-center gap-2 sm:justify-start">
-            <img src={BRAND_ASSETS.logo} alt="HYSOPE S.A.S" className="mr-2 h-8 w-auto object-contain" />
-            <div className="flex items-center gap-1.5">
-              {SLIDES.map((s, idx) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => setActive(idx)}
-                  aria-label={s.title[lang]}
-                  className={`h-2 rounded-full transition-all cursor-pointer ${
-                    idx === active
-                      ? 'w-7 bg-[#6EE60A]'
-                      : 'w-2 bg-white/30 hover:bg-white/60'
-                  }`}
-                />
-              ))}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-3 gap-4 border-t border-white/10 pt-2.5 text-center sm:border-t-0 sm:pt-0">
-            <div>
-              <p className="font-display text-lg font-semibold text-[#6EE60A]">3</p>
-              <p className="text-[10px] uppercase tracking-wider text-[#C3D3DC]">
-                {lang === 'fr' ? 'Pôles' : 'Divisions'}
-              </p>
-            </div>
-            <div>
-              <p className="font-display text-lg font-semibold text-[#6EE60A]">4</p>
-              <p className="text-[10px] uppercase tracking-wider text-[#C3D3DC]">
-                {lang === 'fr' ? 'Produits' : 'Products'}
-              </p>
-            </div>
-            <div>
-              <p className="font-display text-lg font-semibold text-[#6EE60A]">24h</p>
-              <p className="text-[10px] uppercase tracking-wider text-[#C3D3DC]">
-                {lang === 'fr' ? 'Réponse' : 'Response'}
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
+      </section>
 
       {/* Fullscreen interactive lightbox */}
       {lightboxOpen && (

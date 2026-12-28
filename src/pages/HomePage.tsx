@@ -33,62 +33,20 @@ export function HomePage() {
 
   return (
     <>
-      {/* Hero with official HYSOPE S.A.S botanical dark backdrop + product range photography */}
-      <section className="hysope-hero-bg relative overflow-hidden text-white">
-        <div className="pointer-events-none absolute -right-24 -top-24 opacity-10">
-          <img src={BRAND_ASSETS.mark} alt="" className="h-[420px] w-[420px] object-contain" />
-        </div>
-        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-14 pt-8 sm:px-6 lg:grid-cols-[0.88fr_1.32fr] lg:gap-12 lg:pb-20 lg:pt-16">
-          <div>
-            <h1
-              className="rise font-display text-[2.15rem] font-medium leading-[1.06] sm:text-5xl lg:text-[3.8rem] xl:text-[4.25rem]"
-              style={{ animationDelay: '0.08s' }}
-            >
-              {lang === 'fr'
-                ? 'Un groupe, plusieurs activités. À vos côtés au quotidien.'
-                : 'One group, multiple activities. By your side every day.'}
-            </h1>
-            <p
-              className="rise mt-5 max-w-lg text-base leading-relaxed text-[#C3D3DC] sm:mt-6 sm:text-lg"
-              style={{ animationDelay: '0.16s' }}
-            >
-              {lang === 'fr'
-                ? 'À Kinshasa, HYSOPE S.A.S est votre partenaire de référence en fourniture de biens, sous-traitance (protocoles événementiel & d’État, maintenance) et agroalimentaire.'
-                : 'In Kinshasa, HYSOPE S.A.S is your trusted partner for general supplies & procurement, workforce solutions (event & state protocol, maintenance), and food & beverages.'}
-            </p>
-            <div
-              className="rise mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap"
-              style={{ animationDelay: '0.24s' }}
-            >
-              <a
-                href={whatsappUrl('Bonjour HYSOPE S.A.S, je souhaite un devis pour Fournitures et autres.')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-sun w-full sm:w-auto"
-              >
-                {lang === 'fr' ? 'Demander un devis' : 'Request a quote'}
-              </a>
-              <Link to="/services" className="btn-ghost w-full sm:w-auto">
-                {lang === 'fr' ? 'Nos services' : 'Our services'}
-              </Link>
-            </div>
-          </div>
+      {/* Full-bleed interactive Hero Showcase */}
+      <HeroShowcase />
 
-          <HeroShowcase />
+      {/* Continuous Marquee */}
+      <div className="overflow-hidden border-y border-white/15 bg-[#6EE60A] py-3 text-[#0A1A12]">
+        <div className="animate-marquee flex items-center gap-10 whitespace-nowrap text-xs font-bold uppercase tracking-[0.2em]">
+          {[...marqueeItems, ...marqueeItems].map((item, idx) => (
+            <span key={idx} className="inline-flex items-center gap-10">
+              {item}
+              <span aria-hidden="true" className="text-[#17430A]">•</span>
+            </span>
+          ))}
         </div>
-
-        {/* Continuous Marquee */}
-        <div className="overflow-hidden border-t border-primary-foreground/15 bg-sun py-3 text-foreground">
-          <div className="animate-marquee flex items-center gap-10 whitespace-nowrap text-xs font-bold uppercase tracking-[0.2em]">
-            {[...marqueeItems, ...marqueeItems].map((item, idx) => (
-              <span key={idx} className="inline-flex items-center gap-10">
-                {item}
-                <span aria-hidden="true" className="text-primary">•</span>
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
+      </div>
 
       {/* Flagship Division 01: Fournitures et autres */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">

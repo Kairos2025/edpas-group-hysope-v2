@@ -4,6 +4,7 @@ import { useApp } from '../context/AppContext'
 import { useReveal } from '../components/Reveal'
 import { BRAND_ASSETS, PRODUCTS, PROTOCOL_TIERS, SERVICES, SITE, SUPPLY_CATEGORIES, TESTIMONIALS, whatsappUrl } from '../data/site'
 import { PartnerLogoGrid } from '../components/PartnerLogos'
+import { HeroShowcase } from '../components/HeroShowcase'
 
 export function HomePage() {
   const { lang, addToCart } = useApp()
@@ -37,10 +38,10 @@ export function HomePage() {
         <div className="pointer-events-none absolute -right-24 -top-24 opacity-10">
           <img src={BRAND_ASSETS.mark} alt="" className="h-[420px] w-[420px] object-contain" />
         </div>
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-14 pt-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:pb-20 lg:pt-20">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-14 pt-8 sm:px-6 lg:grid-cols-[0.88fr_1.32fr] lg:gap-12 lg:pb-20 lg:pt-16">
           <div>
             <h1
-              className="rise font-display text-[2.15rem] font-medium leading-[1.06] sm:text-5xl lg:text-[4.4rem]"
+              className="rise font-display text-[2.15rem] font-medium leading-[1.06] sm:text-5xl lg:text-[3.8rem] xl:text-[4.25rem]"
               style={{ animationDelay: '0.08s' }}
             >
               {lang === 'fr'
@@ -73,38 +74,7 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="rise relative" style={{ animationDelay: '0.2s' }}>
-            <div className="overflow-hidden rounded-2xl border border-[#6EE60A]/25 bg-[#0A1A12]/60 shadow-2xl">
-              <img
-                src={SITE.fournituresHeroImage}
-                alt={lang === 'fr' ? 'Fournitures et approvisionnement HYSOPE S.A.S' : 'HYSOPE S.A.S general supplies & procurement'}
-                className="aspect-[4/3] w-full object-cover"
-              />
-            </div>
-            <div className="mt-4 flex flex-col items-center gap-3 rounded-xl border border-white/15 bg-[#0A1A12]/80 px-4 py-3.5 backdrop-blur-sm sm:flex-row sm:justify-between">
-              <img src={BRAND_ASSETS.logo} alt="HYSOPE S.A.S" className="h-8 w-auto object-contain sm:h-9" />
-              <div className="grid w-full grid-cols-3 gap-2 border-t border-white/10 pt-3 text-center sm:w-auto sm:gap-5 sm:border-t-0 sm:pt-0">
-                <div>
-                  <p className="font-display text-xl font-semibold text-[#6EE60A]">4</p>
-                  <p className="text-[10px] uppercase tracking-wider text-[#C3D3DC]">
-                    {lang === 'fr' ? 'Produits' : 'Products'}
-                  </p>
-                </div>
-                <div>
-                  <p className="font-display text-xl font-semibold text-[#6EE60A]">3</p>
-                  <p className="text-[10px] uppercase tracking-wider text-[#C3D3DC]">
-                    {lang === 'fr' ? 'Pôles' : 'Divisions'}
-                  </p>
-                </div>
-                <div>
-                  <p className="font-display text-xl font-semibold text-[#6EE60A]">24h</p>
-                  <p className="text-[10px] uppercase tracking-wider text-[#C3D3DC]">
-                    {lang === 'fr' ? 'Réponse' : 'Response'}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+          <HeroShowcase />
         </div>
 
         {/* Continuous Marquee */}

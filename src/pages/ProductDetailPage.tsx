@@ -103,6 +103,34 @@ export function ProductDetailPage() {
               </span>
             ))}
           </div>
+
+          {product.preparation && (
+            <div className="mt-8 rounded-2xl border border-[#669933]/35 bg-secondary/60 p-5">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#669933]">
+                {lang === 'fr' ? 'Préparation' : 'Preparation'}
+              </p>
+              <p className="mt-2 text-base leading-relaxed text-primary">
+                {product.preparation[lang]}
+              </p>
+            </div>
+          )}
+
+          {product.caution && (
+            <div className="mt-4 rounded-2xl border border-amber-500/30 bg-amber-50/70 p-5 text-amber-950">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-800">
+                {lang === 'fr' ? 'Note importante' : 'Consumption Note'}
+              </p>
+              <p className="mt-1.5 text-sm leading-relaxed">
+                {product.caution[lang]}
+              </p>
+            </div>
+          )}
+
+          {product.origin && (
+            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+              {product.origin} · Produit par HYSOPE EDYPAS group
+            </p>
+          )}
         </div>
 
         <div className="h-fit rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6 lg:sticky lg:top-24">

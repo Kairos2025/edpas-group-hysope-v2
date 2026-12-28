@@ -15,6 +15,10 @@ export interface Product {
   uses: Record<Lang, string[]>
   images: string[]
   badge?: Record<Lang, string>
+  weight?: string
+  origin?: string
+  preparation?: Record<Lang, string>
+  caution?: Record<Lang, string>
 }
 
 export interface ServiceItem {
@@ -50,11 +54,15 @@ export const BRAND_ASSETS = {
 export const SITE = {
   brand: 'HYSOPE S.A.S',
   shortBrand: 'HYSOPE',
-  legal: 'HYSOPE S.A.S',
+  legal: 'HYSOPE S.A.S · HYSOPE EDYPAS group',
+  producer: 'HYSOPE EDYPAS group',
+  origin: 'Made in DRC',
   version: '2.0',
   whatsapp: '243994058720',
-  telephone: '+243 994 058 720',
-  adresse: 'Maccampagne, Ngaliema — Kinshasa, RD Congo',
+  telephone: '+243 810 394 732',
+  telephoneAlt: '+243 994 058 720',
+  adresse: '37, av. Kalemie, Gombe — Kinshasa, RD Congo',
+  adresseAlt: 'N°21, Avenue de la Paix, Ngaliema — Kinshasa, RD Congo',
   founders: 'Eddy et Pascaline Mushamalirwa',
   email: '',
   reseaux: [
@@ -194,35 +202,45 @@ export const PRODUCTS: Product[] = [
     slug: 'the-aux-epices',
     category: 'infusions',
     theme: 'the',
-    badge: { fr: 'Produit fondateur', en: 'Founder Product' },
+    badge: { fr: 'Made in DRC · 700g', en: 'Made in DRC · 700g' },
+    weight: '700g',
+    origin: 'Made in DRC',
     nom: {
       fr: 'Thé aux épices',
       en: 'Spiced Herbal Tea',
     },
     accroche: {
-      fr: 'Gingembre, clou de girofle et poivre noir.',
-      en: 'Ginger, clove, and black pepper.',
+      fr: 'Clou de girofle, poivre noir et gingembre — 700g.',
+      en: 'Clove, black pepper, and ginger — 700g.',
     },
     description: {
-      fr: "Le tout premier produit né de l'initiative HYSOPE. Une infusion aromatique et réconfortante associant gingembre, clou de girofle et poivre noir, présentée avec soin pour votre quotidien ou comme cadeau attentionné.",
-      en: 'The very first product that launched HYSOPE. A fragrant, warming infusion blending ginger, clove, and black pepper—thoughtfully packaged for daily comfort or gifting.',
+      fr: 'Le thé HYSOPE est une spécialité raffinée d’épices naturelles, issue d’une tradition ancienne. Produit par HYSOPE EDYPAS group à Kinshasa, République démocratique du Congo.',
+      en: 'HYSOPE Tea is a refined specialty of natural spices rooted in ancient tradition. Produced by HYSOPE EDYPAS group in Kinshasa, Democratic Republic of the Congo.',
     },
     highlights: {
       fr: [
-        'Épices : gingembre, clou de girofle, poivre noir',
-        'Présentation soignée idéale à offrir',
-        'Le produit historique à l’origine du groupe HYSOPE',
+        '700g à base de clou de girofle, poivre noir & gingembre',
+        'Spécialité d’épices naturelles issue d’une tradition ancienne',
+        'Made in DRC — Produit par HYSOPE EDYPAS group',
       ],
       en: [
-        'Spices: ginger, clove, black pepper',
-        'Gift-ready presentation',
-        'The founding product that started the HYSOPE group',
+        '700g crafted with clove, black pepper & ginger',
+        'Natural spice specialty rooted in ancient tradition',
+        'Made in DRC — Produced by HYSOPE EDYPAS group',
       ],
     },
-    formats: ['Boîte individuelle', 'Pack découverte', 'Carton / Coffret'],
+    preparation: {
+      fr: 'La synergie de ces épices est idéale sous forme de tisane (Infusion Revigorante).',
+      en: 'The synergy of these spices is ideal as an herbal tea (Invigorating Infusion).',
+    },
+    caution: {
+      fr: 'Consommer en quantité modérée : ce mélange est sans danger, mais un excès peut causer des brûlures d’estomac ou des troubles gastriques.',
+      en: 'Consume in moderation: this blend is safe, though excessive intake may cause heartburn or gastric discomfort.',
+    },
+    formats: ['700g (Boîte)', 'Pack découverte', 'Carton / Coffret'],
     uses: {
-      fr: ['Infusion chaude du matin ou du soir', 'Cadeau pour vos proches', 'Accueil client & hôtellerie'],
-      en: ['Morning or evening hot infusion', 'Thoughtful gift box', 'Client welcome & hospitality'],
+      fr: ['Tisane chaude (Infusion Revigorante)', 'Cadeau pour vos proches', 'Accueil client & hôtellerie'],
+      en: ['Hot herbal tea (Invigorating Infusion)', 'Thoughtful gift box', 'Client welcome & hospitality'],
     },
     images: ['/images/the-2.webp', '/images/the-1.webp', '/images/the-boite.webp'],
   },

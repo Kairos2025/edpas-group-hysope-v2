@@ -46,23 +46,34 @@ export function ContactPage() {
           <div className="rounded-2xl border border-border bg-card p-6">
             <MapPin className="h-6 w-6 text-orange" />
             <h2 className="mt-4 font-display text-xl font-medium text-primary">
-              {lang === 'fr' ? 'Adresse' : 'Address'}
+              {lang === 'fr' ? 'Adresses' : 'Addresses'}
             </h2>
-            <p className="mt-2 text-muted-foreground">{SITE.adresse}</p>
+            <p className="mt-2 text-sm font-medium text-foreground">{SITE.adresse}</p>
+            <p className="mt-1.5 text-sm text-muted-foreground">{SITE.adresseAlt}</p>
           </div>
           <div className="rounded-2xl border border-border bg-card p-6">
             <Phone className="h-6 w-6 text-orange" />
             <h2 className="mt-4 font-display text-xl font-medium text-primary">
-              {lang === 'fr' ? 'Téléphone' : 'Phone'}
+              {lang === 'fr' ? 'Téléphones' : 'Phones'}
             </h2>
-            <p className="mt-2">
-              <a
-                href={`tel:${SITE.telephone.replace(/ /g, '')}`}
-                className="text-lg font-medium hover:text-primary"
-              >
-                {SITE.telephone}
-              </a>
-            </p>
+            <div className="mt-2 space-y-1">
+              <p>
+                <a
+                  href={`tel:${SITE.telephone.replace(/ /g, '')}`}
+                  className="text-lg font-medium hover:text-primary"
+                >
+                  {SITE.telephone}
+                </a>
+              </p>
+              <p>
+                <a
+                  href={`tel:${SITE.telephoneAlt.replace(/ /g, '')}`}
+                  className="text-base text-muted-foreground hover:text-primary"
+                >
+                  {SITE.telephoneAlt}
+                </a>
+              </p>
+            </div>
           </div>
           <div className="rounded-2xl border border-border bg-card p-6 sm:col-span-2 lg:col-span-1">
             <MessageCircle className="h-6 w-6 text-orange" />

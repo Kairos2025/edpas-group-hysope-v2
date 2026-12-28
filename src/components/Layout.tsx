@@ -260,10 +260,16 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
 
           <div className="space-y-1.5 text-sm text-[#C3D3DC]">
+            <p className="font-semibold text-white">{SITE.producer}</p>
             <p>{SITE.adresse}</p>
-            <p>
+            <p className="text-xs opacity-85">{SITE.adresseAlt}</p>
+            <p className="pt-1">
               <a href={`tel:${SITE.telephone.replace(/ /g, '')}`} className="text-white hover:text-[#6EE60A]">
                 {SITE.telephone}
+              </a>
+              <span className="mx-2 opacity-40">·</span>
+              <a href={`tel:${SITE.telephoneAlt.replace(/ /g, '')}`} className="text-white/85 hover:text-[#6EE60A]">
+                {SITE.telephoneAlt}
               </a>
             </p>
             <p>
@@ -275,6 +281,9 @@ export function Layout({ children }: { children: ReactNode }) {
               >
                 {lang === 'fr' ? 'Commander sur WhatsApp' : 'Order on WhatsApp'}
               </a>
+            </p>
+            <p className="pt-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6EE60A]/85">
+              {SITE.origin}
             </p>
             <ul className="flex flex-wrap gap-2.5 pt-4">
               {SITE.reseaux.map((r) => (

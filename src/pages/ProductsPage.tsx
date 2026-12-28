@@ -23,8 +23,8 @@ export function ProductsPage() {
     filter === 'all' ? PRODUCTS : PRODUCTS.filter((p) => p.category === filter)
 
   return (
-    <section className="mx-auto max-w-6xl px-5 py-16 md:py-24">
-      <div className="grid gap-6 md:grid-cols-2 md:items-end">
+    <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 md:py-24">
+      <div className="grid gap-5 lg:grid-cols-2 lg:items-end">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-orange">
             {lang === 'fr' ? 'Nos produits' : 'Our products'}
@@ -60,12 +60,12 @@ export function ProductsPage() {
         ))}
       </div>
 
-      <div className="mt-12 space-y-16 sm:mt-16 sm:space-y-24">
+      <div className="mt-10 space-y-14 sm:mt-14 sm:space-y-20 lg:space-y-24">
         {filtered.map((product, index) => (
           <article
             key={product.slug}
-            className={`reveal grid items-center gap-10 md:grid-cols-2 ${
-              index % 2 ? 'md:[&>div:first-child]:order-2' : ''
+            className={`reveal grid items-center gap-8 lg:grid-cols-2 lg:gap-12 ${
+              index % 2 ? 'lg:[&>div:first-child]:order-2' : ''
             }`}
           >
             <Link

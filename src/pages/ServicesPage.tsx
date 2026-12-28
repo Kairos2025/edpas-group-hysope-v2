@@ -45,7 +45,7 @@ export function ServicesPage() {
 
       {/* Flagship Division 01 Visual Showcase: Fournitures et autres */}
       <section className="border-b border-border bg-card">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:items-center lg:py-20">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:items-center lg:py-20">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#669933]">
               {lang === 'fr' ? 'Pôle 01 — Notre priorité' : 'Division 01 — Flagship'}

@@ -43,7 +43,7 @@ export function Layout({ children }: { children: ReactNode }) {
   ]
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-background text-foreground">
       {/* Minimal, Human-Interface-crafted sticky header */}
       <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#0A1A12]/88 text-white backdrop-blur-xl">
         <div className="mx-auto flex h-[60px] max-w-6xl items-center justify-between px-4 sm:h-[72px] sm:px-6">

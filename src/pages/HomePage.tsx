@@ -49,7 +49,7 @@ export function HomePage() {
       </div>
 
       {/* Flagship Division 01: Fournitures et autres */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:py-24">
         <div className="reveal grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14">
           <div className="grid grid-cols-2 gap-3 sm:gap-4">
             <div className="col-span-2 overflow-hidden rounded-2xl border border-border shadow-md">
@@ -189,7 +189,7 @@ export function HomePage() {
       </section>
 
       {/* Featured Products Grid (v2 upgrade) */}
-      <section className="mx-auto max-w-6xl px-5 py-20 md:py-24">
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
         <div className="reveal flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-orange">
@@ -209,11 +209,13 @@ export function HomePage() {
           </Link>
         </div>
 
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:grid-cols-3 sm:gap-5 lg:grid-cols-5">
-          {PRODUCTS.map((product) => (
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-5 md:grid-cols-3 xl:grid-cols-5">
+          {PRODUCTS.map((product, idx) => (
             <article
               key={product.slug}
-              className="reveal group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-xs transition hover:-translate-y-1 hover:shadow-lg"
+              className={`reveal group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-xs transition hover:-translate-y-1 hover:shadow-lg ${
+                idx === PRODUCTS.length - 1 ? 'col-span-2 sm:col-span-2 md:col-span-1' : ''
+              }`}
             >
               <Link to={`/produits/${product.slug}`} className="relative overflow-hidden">
                 <img

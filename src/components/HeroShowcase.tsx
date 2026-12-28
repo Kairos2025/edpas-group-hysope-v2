@@ -126,12 +126,12 @@ export function HeroShowcase() {
           </button>
         </div>
 
-        {/* Prev / Next arrows on edges */}
+        {/* Prev / Next arrows on edges (hidden on tiny phones to keep headline unobstructed) */}
         <button
           type="button"
           onClick={prev}
           aria-label="Previous"
-          className="absolute left-3 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-[#0A1A12]/55 text-white backdrop-blur-md transition hover:border-[#6EE60A] hover:text-[#6EE60A] active:scale-95 sm:left-5 sm:opacity-0 sm:group-hover:opacity-100 cursor-pointer"
+          className="absolute left-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-[#0A1A12]/55 text-white backdrop-blur-md transition hover:border-[#6EE60A] hover:text-[#6EE60A] active:scale-95 sm:left-5 sm:grid sm:opacity-0 sm:group-hover:opacity-100 cursor-pointer"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -139,17 +139,17 @@ export function HeroShowcase() {
           type="button"
           onClick={next}
           aria-label="Next"
-          className="absolute right-3 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-[#0A1A12]/55 text-white backdrop-blur-md transition hover:border-[#6EE60A] hover:text-[#6EE60A] active:scale-95 sm:right-5 sm:opacity-0 sm:group-hover:opacity-100 cursor-pointer"
+          className="absolute right-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-[#0A1A12]/55 text-white backdrop-blur-md transition hover:border-[#6EE60A] hover:text-[#6EE60A] active:scale-95 sm:right-5 sm:grid sm:opacity-0 sm:group-hover:opacity-100 cursor-pointer"
         >
           <ChevronRight className="h-5 w-5" />
         </button>
 
         {/* Foreground hero content anchored cleanly above the bottom edge */}
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-10 pt-28 sm:px-6 sm:pb-14">
-          <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-8 pt-20 sm:px-6 sm:pb-12 sm:pt-24 lg:pb-14">
+          <div className="grid gap-6 sm:gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
             <div className="max-w-3xl">
               <h1
-                className="rise font-display text-[2.35rem] font-medium leading-[1.04] tracking-tight sm:text-5xl lg:text-6xl xl:text-[4.5rem]"
+                className="rise font-display text-[clamp(1.95rem,6.5vw,4.5rem)] font-medium leading-[1.06] tracking-tight"
                 style={{ animationDelay: '0.06s' }}
               >
                 {lang === 'fr'
@@ -186,7 +186,7 @@ export function HeroShowcase() {
             <div className="rise flex flex-col gap-3 lg:items-end" style={{ animationDelay: '0.24s' }}>
               <Link
                 to={current.to}
-                className="flex w-full max-w-sm items-center justify-between gap-4 rounded-2xl border border-white/20 bg-[#0A1A12]/70 p-4 backdrop-blur-md transition hover:border-[#6EE60A]/70"
+                className="flex w-full items-center justify-between gap-4 rounded-2xl border border-white/20 bg-[#0A1A12]/75 p-3.5 backdrop-blur-md transition hover:border-[#6EE60A]/70 sm:max-w-sm sm:p-4"
               >
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#6EE60A]">
